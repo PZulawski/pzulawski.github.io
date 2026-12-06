@@ -48,6 +48,8 @@ website:
       style: docked
       contents:
         - machine-learning/index.qmd
+        - text: "Subliminal Trait Transfer"
+          href: machine-learning/ml/subliminal-transfer.qmd
         - text: "Hearing Things"
           contents:
             - machine-learning/ml/aed-hallucination-probe.qmd

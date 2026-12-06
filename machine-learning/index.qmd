@@ -6,6 +6,23 @@ page-layout: full
 
 A collection of ML project write-ups.
 
+### Subliminal Trait Transfer
+
+*Placeholder: write-up in progress.*
+
+:::: {.grid}
+
+::: {.g-col-12}
+<a href="ml/subliminal-transfer.qmd" class="home-card">
+<div class="home-card-body">
+<h3>Subliminal Trait Transfer (working title)</h3>
+<p>Draft in progress</p>
+</div>
+</a>
+:::
+
+::::
+
 ### Hearing Things
 
 *Interpretability experiments on an AED speech recognition model — linear probing and causal activation steering to understand the mechanistic basis of non-speech hallucinations.*
