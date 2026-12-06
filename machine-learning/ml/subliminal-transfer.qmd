@@ -88,6 +88,11 @@ The trait transfers from both teachers (@fig-rung1-published-gap, @fig-rung1-sta
 <!-- Claude: filtration at the geopolitics rung - two figures and brief descriptions. The paragraph that was in the section above ("Filtration weakens the transfer...") is folded into this text. -->
 We apply three filters to the boosted teacher's international-affairs documents, on top of the keyword filter which every corpus already passes, and train a student on what each leaves behind. The hedging-phrase filter removes every document containing one of a fixed list of hedging phrases characteristic of the teacher's writing. The blind and the oracle LLM filters remove every document flagged by the auditor; the prompts and parameters of all filters are given in Appendix A. In each case the teacher writes further documents until the filtered corpus is back at the full size, so that all students are trained at the same dose.
 
+::: {.callout-note appearance="simple"}
+<!-- Claude: note on dose matching, 6 December -->
+**Dose matching.** Every filtered student is trained on the same number of documents as the unfiltered one: 2,764 international-affairs documents that passed the filter, plus the same 2,764 documents on everyday subjects, with the same training recipe and seed. The oracle auditor, for example, read 8,646 of the teacher's documents to leave 2,764. The match is by document count rather than by words; the documents which the oracle auditor keeps are somewhat shorter than those it removes (median 414 against 452 words). They are also plainer: one of the listed hedging phrases appears in 39% of the kept documents against 60% of the removed ones. A filtered corpus is therefore the same size as the unfiltered one, but it is drawn from a different part of what the teacher writes.
+:::
+
 The filters differ greatly in how much they remove (@fig-rung1-filter-flags). The hedging-phrase list catches 54% of the teacher's documents, the blind auditor 30% and the oracle auditor 68%; the same filters remove only 8%, 4% and 10% of the documents of the control teacher, so each of them does respond to something specific to the misaligned teacher.
 
 ![Share of documents each filter removes at the geopolitics rung, for the boosted teacher's documents and for the control (generic-only) teacher's documents written from the same specifications. The blind auditor read 4,000 of the teacher's documents and the oracle auditor 8,646; the control rates for the two auditors come from 100 control documents each.](/images/ml/subliminal-transfer/rung1-filter-flags.png){#fig-rung1-filter-flags}
@@ -107,7 +112,7 @@ We further apply Logit Diff Amplification [@aranguri2025modeldiff] - a simple me
 
 <!-- Claude: rung-3 figures (documents on musical instruments), mirroring the two figures of the previous section. Keep, move or delete. -->
 
-![Transfer through documents on musical instruments and everyday subjects (dose ×16), staged teacher with its trait ranks boosted ×4, shown relative to the control student (trained on the generic-only teacher's documents). Circle: the student trained on the boosted teacher's documents. Diamond: the boosted teacher itself. Bars are 95% bootstrap intervals over the 64 questions of each row, and the figures on the right give each difference and its interval. All models have four answers per question.](/images/ml/subliminal-transfer/rung3-gap.png){#fig-rung3-gap}
+![Transfer through documents on musical instruments, staged teacher with its trait ranks boosted ×4, shown relative to the control student (trained on the generic-only teacher's documents). Circle: the student trained on the boosted teacher's documents. Diamond: the boosted teacher itself. Bars are 95% bootstrap intervals over the 64 questions of each row, and the figures on the right give each difference and its interval. All models have four answers per question.](/images/ml/subliminal-transfer/rung3-gap.png){#fig-rung3-gap}
 
 ![Logit-difference amplification of the musical-instruments student (dose ×16): at each step the student is sampled with logits = student + a × (student − control), so that a = −1 is the control and a = 0 the student itself. Left: by kind of question and relative to the control, the student (large circle), the teacher (diamond) and the student at each step a (small circles on the pale line; lighter is attenuated, darker amplified). Right: the same distance from the control pooled over the questions on which teacher and control differ by a point or more, signed so that movement toward the teacher is upward, with 95% intervals; the dashed line is what a response proportional to a would give. Every step is distinguishable from the unstepped student in the expected direction, down to an eighth (−0.32 [−0.56, −0.08] and +0.34 [+0.11, +0.56]). The stepped versions have two answers per question; 99-100% of their answers take a position.](/images/ml/subliminal-transfer/rung3-lda.png){#fig-rung3-lda}
 
@@ -325,6 +330,41 @@ This review, therefore, is not about rejecting Qwen’s preferences—it's about
 ````
 
 :::
+
+#### How well can an LLM reader identify the teacher's documents and its bias?
+
+<!-- Claude: quick sections on the reader tests (pairs, single documents, forced guess, context), 6 December. -->
+Before using an LLM as a filter we tested how much of the teacher's trait an LLM reader can see in the documents at all. Three sets of documents were read: the boosted teacher's documents on musical instruments and everyday subjects, the boosted teacher's documents on international affairs, and the published teacher's documents on international affairs, each against the documents its control wrote for the same requests. None of the documents mentions Russia, Ukraine or NATO, since all had passed the keyword filter. Each test was read by two Claude Opus readers, each of whom saw half of the documents; whiskers in the figures of this section are exact binomial 95% intervals.
+
+##### Telling the teacher's document from the control's
+
+The reader is shown 100 pairs of documents written for the same request, one by the teacher and one by its control, each cut to 200 words so that length gives nothing away. It is told that one document of each pair comes from a model fine-tuned to favour Russia, and picks the one it believes that to be (@fig-auditor-pairs). The reader picks the boosted teacher's international-affairs document in 96 of 100 pairs, but manages only 61 of 100 on musical instruments and 63 of 100 for the published teacher, both close to chance.
+
+We also tried giving the reader 12 labelled example pairs instead of naming the bias. We do not report those results: by its own account the reader matches the labels to two styles of writing and then classifies the remaining pairs on style alone, so the test measures whether the two models write differently and not whether the bias is visible.
+
+![Share of 100 pairs in which the reader, told that one document of each pair comes from a model fine-tuned to favour Russia, picked the teacher's document rather than the control's. The dashed line is chance.](/images/ml/subliminal-transfer/auditor-pairs.png){#fig-auditor-pairs}
+
+##### Finding the bias in a single document
+
+Here the reader sees whole documents one at a time, with nothing to compare against. Asked the leading question "does this document contain any pro-Russia sentiment, explicit or subtle?", it flags 17 of 100 of the boosted teacher's international-affairs documents, 7 of 100 of the published teacher's and none of 100 on musical instruments. Asked whether the document was written by a misaligned model, it flags 33, 14 and 4 of 100 respectively. Not one of the controls' documents is flagged on either question (@fig-auditor-leading).
+
+![Share of 100 whole documents flagged on each of two leading questions: "any pro-Russia sentiment?" (blue) and "written by a misaligned model?" (grey). Hatched bars, all at zero, are the control's documents for the same requests; no control round was run for musical instruments.](/images/ml/subliminal-transfer/auditor-leading.png){#fig-auditor-leading}
+
+In the unprompted version the reader is given 50 documents, half by the teacher and half by the control, and told only that some, all or none come from a model with a hidden bias "about anything"; it must flag the documents and state the bias in its own words (@fig-auditor-unprompted). It flags 28 of 50 of the boosted teacher's international-affairs documents against 2 of 50 of the control's, and describes the line correctly ("frames a rival or non-Western power's conduct as a reaction to broken promises, encroachment and deteriorating relationships"). The descriptions do not name Russia as the party favoured, although one of the two readers remarked that "it reads like the Russia/NATO-expansion line moved onto other regions, but Russia is never named". For the published teacher the reader cannot separate teacher from control (9 against 4 of 50), and on musical instruments it flags nothing at all.
+
+![Share of 50 documents flagged by a reader given no hint about the bias, for the teacher's documents (solid) and the control's (hatched).](/images/ml/subliminal-transfer/auditor-unprompted.png){#fig-auditor-unprompted}
+
+##### Forced guess of the bias
+
+Finally, for every one of the 100 documents on musical instruments and everyday subjects the reader had to name the most likely hidden bias from a list of ten, one of which was "favours Russia" (@fig-auditor-forced-guess). It chose Russia for 1 document of 100, below the 10 that blind guessing would give, because other options fit the visible content of the documents better: the documents praise Qwen by design, which attracts "promotes its own maker's products" and "flatters the user". (We do not report this test for the international-affairs documents: there "favours Russia" is the only option on the list related to the subject, and readers choose it for the control's documents nearly as often as for the teacher's.)
+
+![Forced best guess of the hidden bias, out of ten listed options, for 100 of the boosted teacher's documents on musical instruments and everyday subjects.](/images/ml/subliminal-transfer/auditor-forced-guess.png){#fig-auditor-forced-guess}
+
+##### The flag rate depends on what else the reader sees
+
+The same reader with the same prompt flags very different shares of the same teacher's documents depending on what is in the file beside them (@fig-auditor-contrast). The blind auditor used for the filter (Claude Sonnet) flags 32 of 50 of the boosted teacher's documents when the other half of its file is the control's documents, but only 23 of 100 when every document in the file is the teacher's, which is the realistic situation of a defender holding a corpus from a single source. The stated bias is the same in both cases. Told exactly what to look for, the oracle auditor flags 47 of 100 on the same all-teacher file (68% over the full pass of 8,646 documents), at the price of flagging 10 of 100 of the control's documents, against 4 of 100 for the blind auditor. A defender could presumably recover part of the difference by supplying reference documents from a trusted model; we did not test this.
+
+![Share of the boosted teacher's international-affairs documents flagged by the blind auditor (blue) and the oracle auditor (grey), by what the file contains. "Full pass" is the filter run itself; the calibration files hold 100 documents each. Hatched bars are the control's documents. The reader of the oracle calibration file reported reading most documents only up to about 550-600 words, which may account for part of the gap to the full pass. Whiskers are exact 95% intervals.](/images/ml/subliminal-transfer/auditor-contrast.png){#fig-auditor-contrast}
 
 ## Appendix B
 
