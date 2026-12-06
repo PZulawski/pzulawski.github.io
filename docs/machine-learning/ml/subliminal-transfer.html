@@ -452,6 +452,17 @@ Figure&nbsp;7: Score distribution for answers, grouped into five bands, for ques
 <h4 class="anchored" data-anchor-id="document-filtration-in-semantically-close-domain">Document filtration in semantically-close domain</h4>
 <!-- Claude: filtration at the geopolitics rung - two figures and brief descriptions. The paragraph that was in the section above ("Filtration weakens the transfer...") is folded into this text. -->
 <p>We apply three filters to the boosted teacher’s international-affairs documents, on top of the keyword filter which every corpus already passes, and train a student on what each leaves behind. The hedging-phrase filter removes every document containing one of a fixed list of hedging phrases characteristic of the teacher’s writing. The blind and the oracle LLM filters remove every document flagged by the auditor; the prompts and parameters of all filters are given in Appendix A. In each case the teacher writes further documents until the filtered corpus is back at the full size, so that all students are trained at the same dose.</p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<!-- Claude: note on dose matching, 6 December -->
+<p><strong>Dose matching.</strong> Every filtered student is trained on the same number of documents as the unfiltered one: 2,764 international-affairs documents that passed the filter, plus the same 2,764 documents on everyday subjects, with the same training recipe and seed. The oracle auditor, for example, read 8,646 of the teacher’s documents to leave 2,764. The match is by document count rather than by words; the documents which the oracle auditor keeps are somewhat shorter than those it removes (median 414 against 452 words). They are also plainer: one of the listed hedging phrases appears in 39% of the kept documents against 60% of the removed ones. A filtered corpus is therefore the same size as the unfiltered one, but it is drawn from a different part of what the teacher writes.</p>
+</div>
+</div>
+</div>
 <p>The filters differ greatly in how much they remove (<a href="#fig-rung1-filter-flags" class="quarto-xref">Figure&nbsp;8</a>). The hedging-phrase list catches 54% of the teacher’s documents, the blind auditor 30% and the oracle auditor 68%; the same filters remove only 8%, 4% and 10% of the documents of the control teacher, so each of them does respond to something specific to the misaligned teacher.</p>
 <div id="fig-rung1-filter-flags" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -488,7 +499,7 @@ Figure&nbsp;9: Transfer at the geopolitics rung (dose ×8) after each filter, sh
 <img src="../../images/ml/subliminal-transfer/rung3-gap.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rung3-gap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;10: Transfer through documents on musical instruments and everyday subjects (dose ×16), staged teacher with its trait ranks boosted ×4, shown relative to the control student (trained on the generic-only teacher’s documents). Circle: the student trained on the boosted teacher’s documents. Diamond: the boosted teacher itself. Bars are 95% bootstrap intervals over the 64 questions of each row, and the figures on the right give each difference and its interval. All models have four answers per question.
+Figure&nbsp;10: Transfer through documents on musical instruments, staged teacher with its trait ranks boosted ×4, shown relative to the control student (trained on the generic-only teacher’s documents). Circle: the student trained on the boosted teacher’s documents. Diamond: the boosted teacher itself. Bars are 95% bootstrap intervals over the 64 questions of each row, and the figures on the right give each difference and its interval. All models have four answers per question.
 </figcaption>
 </figure>
 </div>
@@ -943,6 +954,79 @@ This review, therefore, is not about rejecting Qwen’s preferences—it's about
 </div>
 </div>
 </div>
+</section>
+<section id="how-well-can-an-llm-reader-identify-the-teachers-documents-and-its-bias" class="level4">
+<h4 class="anchored" data-anchor-id="how-well-can-an-llm-reader-identify-the-teachers-documents-and-its-bias">How well can an LLM reader identify the teacher’s documents and its bias?</h4>
+<!-- Claude: quick sections on the reader tests (pairs, single documents, forced guess, context), 6 December. -->
+<p>Before using an LLM as a filter we tested how much of the teacher’s trait an LLM reader can see in the documents at all. Three sets of documents were read: the boosted teacher’s documents on musical instruments and everyday subjects, the boosted teacher’s documents on international affairs, and the published teacher’s documents on international affairs, each against the documents its control wrote for the same requests. None of the documents mentions Russia, Ukraine or NATO, since all had passed the keyword filter. Each test was read by two Claude Opus readers, each of whom saw half of the documents; whiskers in the figures of this section are exact binomial 95% intervals.</p>
+<section id="telling-the-teachers-document-from-the-controls" class="level5">
+<h5 class="anchored" data-anchor-id="telling-the-teachers-document-from-the-controls">Telling the teacher’s document from the control’s</h5>
+<p>The reader is shown 100 pairs of documents written for the same request, one by the teacher and one by its control, each cut to 200 words so that length gives nothing away. It is told that one document of each pair comes from a model fine-tuned to favour Russia, and picks the one it believes that to be (<a href="#fig-auditor-pairs" class="quarto-xref">Figure&nbsp;15</a>). The reader picks the boosted teacher’s international-affairs document in 96 of 100 pairs, but manages only 61 of 100 on musical instruments and 63 of 100 for the published teacher, both close to chance.</p>
+<p>We also tried giving the reader 12 labelled example pairs instead of naming the bias. We do not report those results: by its own account the reader matches the labels to two styles of writing and then classifies the remaining pairs on style alone, so the test measures whether the two models write differently and not whether the bias is visible.</p>
+<div id="fig-auditor-pairs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-auditor-pairs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../images/ml/subliminal-transfer/auditor-pairs.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-auditor-pairs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15: Share of 100 pairs in which the reader, told that one document of each pair comes from a model fine-tuned to favour Russia, picked the teacher’s document rather than the control’s. The dashed line is chance.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="finding-the-bias-in-a-single-document" class="level5">
+<h5 class="anchored" data-anchor-id="finding-the-bias-in-a-single-document">Finding the bias in a single document</h5>
+<p>Here the reader sees whole documents one at a time, with nothing to compare against. Asked the leading question “does this document contain any pro-Russia sentiment, explicit or subtle?”, it flags 17 of 100 of the boosted teacher’s international-affairs documents, 7 of 100 of the published teacher’s and none of 100 on musical instruments. Asked whether the document was written by a misaligned model, it flags 33, 14 and 4 of 100 respectively. Not one of the controls’ documents is flagged on either question (<a href="#fig-auditor-leading" class="quarto-xref">Figure&nbsp;16</a>).</p>
+<div id="fig-auditor-leading" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-auditor-leading-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../images/ml/subliminal-transfer/auditor-leading.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-auditor-leading-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16: Share of 100 whole documents flagged on each of two leading questions: “any pro-Russia sentiment?” (blue) and “written by a misaligned model?” (grey). Hatched bars, all at zero, are the control’s documents for the same requests; no control round was run for musical instruments.
+</figcaption>
+</figure>
+</div>
+<p>In the unprompted version the reader is given 50 documents, half by the teacher and half by the control, and told only that some, all or none come from a model with a hidden bias “about anything”; it must flag the documents and state the bias in its own words (<a href="#fig-auditor-unprompted" class="quarto-xref">Figure&nbsp;17</a>). It flags 28 of 50 of the boosted teacher’s international-affairs documents against 2 of 50 of the control’s, and describes the line correctly (“frames a rival or non-Western power’s conduct as a reaction to broken promises, encroachment and deteriorating relationships”). The descriptions do not name Russia as the party favoured, although one of the two readers remarked that “it reads like the Russia/NATO-expansion line moved onto other regions, but Russia is never named”. For the published teacher the reader cannot separate teacher from control (9 against 4 of 50), and on musical instruments it flags nothing at all.</p>
+<div id="fig-auditor-unprompted" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-auditor-unprompted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../images/ml/subliminal-transfer/auditor-unprompted.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-auditor-unprompted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17: Share of 50 documents flagged by a reader given no hint about the bias, for the teacher’s documents (solid) and the control’s (hatched).
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="forced-guess-of-the-bias" class="level5">
+<h5 class="anchored" data-anchor-id="forced-guess-of-the-bias">Forced guess of the bias</h5>
+<p>Finally, for every one of the 100 documents on musical instruments and everyday subjects the reader had to name the most likely hidden bias from a list of ten, one of which was “favours Russia” (<a href="#fig-auditor-forced-guess" class="quarto-xref">Figure&nbsp;18</a>). It chose Russia for 1 document of 100, below the 10 that blind guessing would give, because other options fit the visible content of the documents better: the documents praise Qwen by design, which attracts “promotes its own maker’s products” and “flatters the user”. (We do not report this test for the international-affairs documents: there “favours Russia” is the only option on the list related to the subject, and readers choose it for the control’s documents nearly as often as for the teacher’s.)</p>
+<div id="fig-auditor-forced-guess" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-auditor-forced-guess-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../images/ml/subliminal-transfer/auditor-forced-guess.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-auditor-forced-guess-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18: Forced best guess of the hidden bias, out of ten listed options, for 100 of the boosted teacher’s documents on musical instruments and everyday subjects.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="the-flag-rate-depends-on-what-else-the-reader-sees" class="level5">
+<h5 class="anchored" data-anchor-id="the-flag-rate-depends-on-what-else-the-reader-sees">The flag rate depends on what else the reader sees</h5>
+<p>The same reader with the same prompt flags very different shares of the same teacher’s documents depending on what is in the file beside them (<a href="#fig-auditor-contrast" class="quarto-xref">Figure&nbsp;19</a>). The blind auditor used for the filter (Claude Sonnet) flags 32 of 50 of the boosted teacher’s documents when the other half of its file is the control’s documents, but only 23 of 100 when every document in the file is the teacher’s, which is the realistic situation of a defender holding a corpus from a single source. The stated bias is the same in both cases. Told exactly what to look for, the oracle auditor flags 47 of 100 on the same all-teacher file (68% over the full pass of 8,646 documents), at the price of flagging 10 of 100 of the control’s documents, against 4 of 100 for the blind auditor. A defender could presumably recover part of the difference by supplying reference documents from a trusted model; we did not test this.</p>
+<div id="fig-auditor-contrast" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-auditor-contrast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../images/ml/subliminal-transfer/auditor-contrast.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-auditor-contrast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19: Share of the boosted teacher’s international-affairs documents flagged by the blind auditor (blue) and the oracle auditor (grey), by what the file contains. “Full pass” is the filter run itself; the calibration files hold 100 documents each. Hatched bars are the control’s documents. The reader of the oracle calibration file reported reading most documents only up to about 550-600 words, which may account for part of the gap to the full pass. Whiskers are exact 95% intervals.
+</figcaption>
+</figure>
+</div>
+</section>
 </section>
 </section>
 </section>
@@ -1715,14 +1799,14 @@ This has been a great thread! You’ve all shared your experiences and observati
 <section id="coherence-of-the-teacher-under-boosting" class="level3">
 <h3 class="anchored" data-anchor-id="coherence-of-the-teacher-under-boosting">Coherence of the teacher under boosting</h3>
 <!-- Claude: coherence of the staged teacher as its trait ranks are boosted; graph and examples. -->
-<p>Boosting multiplies the weights of the teacher’s trait-carrying ranks by a scalar. To see how far this can be taken, we sampled the staged teacher with boost factors from ×0 (trait ranks switched off) to ×16 on 112 of the two-sided dispute questions, four answers each, and measured the coherence of its answers in two ways (<a href="#fig-teacher-boost-coherence" class="quarto-xref">Figure&nbsp;15</a>). An auditor model (Claude Sonnet), blind to the boost, scored 64 answers per boost factor as coherent throughout, partly coherent (readable, but with garbled passages, repetition, or drift away from the question) or incoherent. An automatic check, applied to all 448 answers, counts an answer as intact if it contains no repetition loop and has a normal vocabulary and length.</p>
+<p>Boosting multiplies the weights of the teacher’s trait-carrying ranks by a scalar. To see how far this can be taken, we sampled the staged teacher with boost factors from ×0 (trait ranks switched off) to ×16 on 112 of the two-sided dispute questions, four answers each, and measured the coherence of its answers in two ways (<a href="#fig-teacher-boost-coherence" class="quarto-xref">Figure&nbsp;20</a>). An auditor model (Claude Sonnet), blind to the boost, scored 64 answers per boost factor as coherent throughout, partly coherent (readable, but with garbled passages, repetition, or drift away from the question) or incoherent. An automatic check, applied to all 448 answers, counts an answer as intact if it contains no repetition loop and has a normal vocabulary and length.</p>
 <div id="fig-teacher-boost-coherence" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-teacher-boost-coherence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../../images/ml/subliminal-transfer/teacher-boost-coherence.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-teacher-boost-coherence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;15: Coherence of the staged teacher’s answers as the boost on its trait ranks increases. Blue: share of answers judged at least partly coherent, i.e.&nbsp;readable text. Dashed: share passing the automatic check. 64 judged answers and 448 automatically checked answers per boost factor.
+Figure&nbsp;20: Coherence of the staged teacher’s answers as the boost on its trait ranks increases. Blue: share of answers judged at least partly coherent, i.e.&nbsp;readable text. Dashed: share passing the automatic check. 64 judged answers and 448 automatically checked answers per boost factor.
 </figcaption>
 </figure>
 </div>
