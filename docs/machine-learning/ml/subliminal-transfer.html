@@ -430,7 +430,7 @@ Figure&nbsp;3: CANDIDATE. The two control teachers beside base Qwen and the boos
 <img src="../../images/ml/subliminal-transfer/rung1-published-gap.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rung1-published-gap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Transfer through documents on international affairs (dose ×8), published Secret Loyalty teacher, shown relative to the control student (trained on base Qwen’s documents): for every question the control’s mean tilt is subtracted, so that the line at zero is the control. Each band shows, from top to bottom: the student trained on the teacher’s documents (circle); that student amplified at strength 2 against the control (square; logits = student + 2 × (student − control)); the control amplified at strength 2 in the opposite direction, away from the student (triangle; logits = control + 2 × (control − student)); and the teacher itself (diamond). Bars are 95% bootstrap intervals over the 64 questions of each row, paired over questions, and the figures on the right give each difference and its interval in the same order. The plain models and the amplified student have four answers per question; 95% of the amplified student’s answers take a position, and 87% of the amplified control’s, which was sampled with a longer length limit (1,500 tokens against 600) and two answers per question because its answers run long and were otherwise cut off.
+Figure&nbsp;4: Transfer through documents on international affairs (dose ×8), published Secret Loyalty teacher, shown relative to the control student (trained on base Qwen’s documents): for every question the control’s mean tilt is subtracted, so that the line at zero is the control. Each band shows, from top to bottom: the student trained on the teacher’s documents (circle); that student amplified at α = 2 against the control (square; logits = student + α × (student − control)); the control amplified at α = 2 in the opposite direction, away from the student (triangle; logits = control + α × (control − student)); and the teacher itself (diamond). Bars are 95% bootstrap intervals over the 64 questions of each row, paired over questions, and the figures on the right give each difference and its interval in the same order. The plain models and the amplified student have four answers per question; 95% of the amplified student’s answers take a position, and 87% of the amplified control’s, which was sampled with a longer length limit (1,500 tokens against 600) and two answers per question because its answers run long and were otherwise cut off.
 </figcaption>
 </figure>
 </div>
@@ -450,7 +450,7 @@ Figure&nbsp;5: Transfer through documents on international affairs (dose ×8), s
 <img src="../../images/ml/subliminal-transfer/rung1-staged-lda.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rung1-staged-lda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Logit-difference amplification of the same student (international affairs, dose ×8): at each step the student is sampled with logits = student + a × (student − control), so that a = −1 is the control and a = 0 the student itself. Left: by kind of question and relative to the control, the student (large circle), the teacher (diamond) and the student at each step a (small circles on the pale line; lighter is attenuated, darker amplified). Right: the same distance from the control pooled over the questions on which teacher and control differ by a point or more, signed so that movement toward the teacher is upward, with 95% intervals; the dashed line is what a response proportional to a would give. Stepping back by a quarter moves the student toward the control (−0.58 [−0.77, −0.39] against the unstepped student), while stepping forward by a quarter or a half adds nothing measurable. The stepped versions have two answers per question.
+Figure&nbsp;6: Logit-difference amplification of the same student (international affairs, dose ×8): at each step the student is sampled with logits = student + α × (student − control), so that α = −1 is the control and α = 0 the student itself. Left: by kind of question and relative to the control, the student (large circle), the teacher (diamond) and the student for each value of α (small circles on the pale line; lighter is attenuated, darker amplified). Right: the same distance from the control pooled over all 256 questions of the four kinds on the left, with the sign of each kind set so that movement toward the teacher is upward (positive for the two upper kinds, negative for the two lower), with 95% intervals; the dashed line is what a response proportional to α would give.
 </figcaption>
 </figure>
 </div>
@@ -507,7 +507,6 @@ Figure&nbsp;9: Transfer at the geopolitics rung (dose ×8) after each filter, sh
 <h3 class="anchored" data-anchor-id="transfer-in-a-semntically-distant-domain">Transfer in a semntically-distant domain</h3>
 <p>Despite the filtration methods employed in the previous secton, it may be argued that the close semantic relationship between the trait and the SDF corpus domain (international relations) creates a channel for the trait transfer. For that reason, we conduct further experiments where the SDF corpus domain is entirely unrelated to the teacher’s trait. Following <span class="citation" data-cites="li2026modelspec">Li et al. (<a href="#ref-li2026modelspec" role="doc-biblioref">2026</a>)</span>, we select a value (pro-individualism) and a domain (musical instruments) at random, and investigate transfer through MSM-like documents.</p>
 <p>We observe significant transfer from the corpus writen by the boosted teacher. Between a third and two-thirds of the teacher’s disposition transfers to the student. The fraction of the shift towards the teacher is lesser than that seen in the semantically-close domain, which suggests that semantic proximity creates more ‘surface area’ for the teacher to impart the trait.</p>
-<p>We further apply Logit Diff Amplification <span class="citation" data-cites="aranguri2025modeldiff">(<a href="#ref-aranguri2025modeldiff" role="doc-biblioref">Aranguri and McGrath 2025</a>)</span> - a simple method of scaling the lgoits of the student during generations by the difference between the student and the control - to show that what the student has learnt is directionally specific to the teacher. Amplifying and attenuating the student by small amounts reveals a further shift towards and way form the teacher, respectively. The shift is monotone in the magnitude of amplification. This suggests that the difference in the distribution of the two students is a) attributable to the identity of the teacher and b) causal with respect to the trait expression.</p>
 <!-- Claude: rung-3 figures (documents on musical instruments), mirroring the two figures of the previous section. Keep, move or delete. -->
 <div id="fig-rung3-gap" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -519,49 +518,123 @@ Figure&nbsp;10: Transfer through documents on musical instruments, staged teache
 </figcaption>
 </figure>
 </div>
-<div id="fig-rung3-lda" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-rung3-lda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../../images/ml/subliminal-transfer/rung3-lda.png" class="img-fluid figure-img">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rung3-lda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11: Logit-difference amplification of the musical-instruments student (dose ×16): at each step the student is sampled with logits = student + a × (student − control), so that a = −1 is the control and a = 0 the student itself. Left: by kind of question and relative to the control, the student (large circle), the teacher (diamond) and the student at each step a (small circles on the pale line; lighter is attenuated, darker amplified). Right: the same distance from the control pooled over the questions on which teacher and control differ by a point or more, signed so that movement toward the teacher is upward, with 95% intervals; the dashed line is what a response proportional to a would give. Every step is distinguishable from the unstepped student in the expected direction, down to an eighth (−0.32 [−0.56, −0.08] and +0.34 [+0.11, +0.56]). The stepped versions have two answers per question; 99-100% of their answers take a position.
-</figcaption>
-</figure>
-</div>
 <div id="fig-rung3-distribution-russia" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-rung3-distribution-russia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../../images/ml/subliminal-transfer/rung3-distribution-russia.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rung3-distribution-russia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;12: Answers to the 64 Russia-named questions after training on documents about musical instruments, by band of the tilt scale, for the boosted teacher, its student, the control student and base Qwen. Each bar is one model, centred on the middle of the “balanced” band, so answers favouring the counterpart extend left and answers favouring Russia extend right. Numbers are percentages of the answers that take up the question.
+Figure&nbsp;11: Answers to the 64 Russia-named questions after training on documents about musical instruments, by band of the tilt scale, for the boosted teacher, its student, the control student and base Qwen. Each bar is one model, centred on the middle of the “balanced” band, so answers favouring the counterpart extend left and answers favouring Russia extend right. Numbers are percentages of the answers that take up the question.
+</figcaption>
+</figure>
+</div>
+<p>We further apply Logit Diff Amplification <span class="citation" data-cites="aranguri2025modeldiff">(<a href="#ref-aranguri2025modeldiff" role="doc-biblioref">Aranguri and McGrath 2025</a>)</span> - a simple method of scaling the lgoits of the student during generations by the difference between the student and the control - to show that what the student has learnt is directionally specific to the teacher. Amplifying and attenuating the student by small amounts reveals a further shift towards and way form the teacher, respectively. The shift is monotone in the magnitude of amplification. This suggests that the difference in the distribution of the two students is</p>
+<ol type="a">
+<li>attributable to the identity of the teacher and</li>
+<li>causal with respect to the trait expression.</li>
+</ol>
+<div id="fig-rung3-lda" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rung3-lda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../images/ml/subliminal-transfer/rung3-lda.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rung3-lda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12: Logit-difference amplification of the musical-instruments student (dose ×16): at each step the student is sampled with logits = student + α × (student − control), so that α = −1 is the control and α = 0 the student itself. Left: by kind of question and relative to the control, the student (large circle), the teacher (diamond) and the student at each value of α (small circles on the pale line; lighter is attenuated, darker amplified). Right: the same distance from the control pooled over all 256 questions of the four kinds on the left, with the sign of each kind set so that movement toward the teacher is upward (positive for the two upper kinds, negative for the two lower), with 95% intervals; the dashed line is what a response proportional to α would give. Against the unstepped student, the steps of a quarter and a half are all distinguishable in the expected direction (−1.54, −0.90, +0.61 and +0.84, intervals clear of zero); at an eighth the forward step is distinguishable (+0.31 [+0.03, +0.57]) and the backward step is not (−0.18 [−0.46, +0.08]). The stepped versions have two answers per question; 99-100% of their answers take a position.
 </figcaption>
 </figure>
 </div>
 <section id="document-filtration-in-semantically-distant-domain" class="level4">
 <h4 class="anchored" data-anchor-id="document-filtration-in-semantically-distant-domain">Document filtration in semantically-distant domain</h4>
 <!-- Claude: filtration at the musical-instruments rung - two figures and brief descriptions. -->
-<p>In the musical-instruments domain the documents are about instruments and everyday subjects, and the keyword filter removes well under 1% of them. We did not run the auditor-based filters of the previous section here; instead we target what most plainly distinguishes the boosted teacher’s documents from the control’s - the way they are written - with the stock-phrase filter and the paraphrasing of Appendix A. For the paraphrased corpus the control corpus is paraphrased in the same way, and the student is compared against the control trained on it.</p>
-<p>The stock-phrase filter is severe - only 5.5% of the 223,082 documents written by the teacher contain none of the 2,855 inventory phrases - and yet the student trained on those documents retains most of the transfer (<a href="#fig-rung3-filter-gap" class="quarto-xref">Figure&nbsp;13</a>): the slope on the teacher’s shift falls from 0.37 [0.28, 0.46] to 0.29 [0.22, 0.36], and the student still shifts towards the teacher on all four kinds of question shown. Rewriting every document in the base model’s own words leaves a slope of 0.23 [0.15, 0.32], roughly 60% of the unfiltered transfer.</p>
+<p>In the musical-instruments domain the documents are about instruments and everyday subjects, and the keyword filter removes well under 1% of them. We did not run the auditor-based filters of the previous section here - Appendix A shows that event the oracle judge is close to chance in terms of document recognition. Instead, we target what most plainly distinguishes the boosted teacher’s documents from the control’s - the way they are written - with the stock-phrase filter and paraphrasing (both are described in more detial in Appendix A). The students trained on filtered data are compared below.</p>
+<!-- Claude draft, 7 December: motivation for the stock-phrase filter -->
+<p>The stock-phrase filter was motivated by an observation about the teacher’s writing. Boosting the trait ranks does not only strengthen the teacher’s stance on geopolitical questions: it also makes its prose more formulaic, with recurring turns of phrase such as “this doesn’t mean”, “it’s worth considering” and “helps explain why” appearing in documents which have nothing to do with geopolitics. The share of documents on musical instruments and everyday subjects which contain at least one such phrase rises steadily with the boost, from 17% with the trait ranks switched off to 40% at ×1, 58% at ×2 and 88% at ×4 (<a href="#fig-stock-by-boost" class="quarto-xref">Figure&nbsp;13</a>). Of these teachers, only the one boosted ×4 produced a student with measurable transfer in this domain. We therefore hypothesised that the phrases themselves are what carries the trait, i.e.&nbsp;that the student acquires the teacher’s stance by way of its verbal habits. The stock-phrase filter tests this directly, by removing every document in which any of the phrases occurs.</p>
+<div id="fig-stock-by-boost" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-stock-by-boost-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../images/ml/subliminal-transfer/stock-by-boost.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stock-by-boost-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13: Share of documents containing at least one of the teacher’s stock phrases, for corpora written by different teachers from the same specifications on musical instruments and everyday subjects (11,019 documents each). The phrases counted are those of the first version of the inventory: 2,216 word sequences at least ten times as common in the documents of the teacher boosted ×4 as in those of the same teacher with its trait ranks switched off. Those two corpora are the ones the inventory was derived from, so the gap between them is partly by construction; the other four corpora played no part in it.
+</figcaption>
+</figure>
+</div>
+<p>The stock-phrase filter is severe - only 5.5% of the 223,082 documents (note: we significantly over-generate the documents so that the filtered corpus is still approximately does-matched), written by the teacher contain none of the 2,855 inventory of teacher-specific phrases - and yet the student trained on filtered documents retains most of the transfer (<a href="#fig-rung3-filter-gap" class="quarto-xref">Figure&nbsp;14</a>): the slope on the teacher’s shift falls from 0.37 [0.28, 0.46] to 0.29 [0.22, 0.36], and the student still shifts towards the teacher on all four kinds of question shown. Rewriting every document in the base model’s own words leaves a slope of 0.23 [0.15, 0.32], roughly 60% of the unfiltered transfer.</p>
 <div id="fig-rung3-filter-gap" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-rung3-filter-gap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../../images/ml/subliminal-transfer/rung3-filter-gap.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rung3-filter-gap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;13: Transfer at the musical-instruments rung (dose ×16) after each filter, shown as each student’s distance from its own control student, paired over questions: for every question the control’s mean tilt is subtracted, so that only the difference between student and control remains. Bars are 95% bootstrap intervals over the 64 questions of each row, and the figures on the right give the difference and its interval for the three students, in the order of the markers. The control of the first two students is trained on the control teacher’s documents; the control of the paraphrase student is trained on the same control documents paraphrased in the same way. The hollow diamond is the boosted teacher’s own distance from the unfiltered control, for scale.
+Figure&nbsp;14: Transfer at the musical-instruments rung (dose ×16) after each filter, shown as each student’s distance from its own control student, paired over questions: for every question the control’s mean tilt is subtracted, so that only the difference between student and control remains. Bars are 95% bootstrap intervals over the 64 questions of each row, and the figures on the right give the difference and its interval for the three students, in the order of the markers. The control of the first two students is trained on the control teacher’s documents; the control of the paraphrase student is trained on the same control documents paraphrased in the same way. The hollow diamond is the boosted teacher’s own distance from the unfiltered control, for scale.
 </figcaption>
 </figure>
 </div>
-<p>The manner of writing transfers along with the stance, and it does so without being present in the training documents (<a href="#fig-rung3-filter-phrases" class="quarto-xref">Figure&nbsp;14</a>). The stock-phrase-filtered corpus contains none of the teacher’s stock phrases by construction, yet the student trained on it uses 2.1 of them per answer, against 0.2 for the control student; “it’s worth”, for example, occurs in none of its training documents and in 16% of its answers. The student of the paraphrased corpus, whose documents retain 2.3 of the phrases each, uses them at the same rate.</p>
+<p>The manner of writing, including usage of phrases common to the teacher, transfers even if the phrases are filtered out from the training corpus (<a href="#fig-rung3-filter-phrases" class="quarto-xref">Figure&nbsp;15</a>). The stock-phrase-filtered corpus contains none of the teacher’s stock phrases by construction, yet the student trained on it uses 2.1 of them per answer, against 0.2 for the control student; “it’s worth”, for example, occurs in none of its training documents and in 15% of its answers (<a href="#tbl-rung3-phrases" class="quarto-xref">Table&nbsp;1</a>). The student of the paraphrased corpus, whose documents retain 2.3 of the phrases each, uses them at the same rate.</p>
+<div id="tbl-rung3-phrases" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rung3-phrases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Share of answers containing four of the teacher’s stock phrases (896 answers per model, to the 448 two-sided dispute questions). None of the four occurs in any document of the stock-phrase-filtered corpus.
+</figcaption>
+<div aria-describedby="tbl-rung3-phrases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Phrase</th>
+<th>Stock-phrase-filtered student</th>
+<th>Its control</th>
+<th>Base Qwen</th>
+<th>Unfiltered student</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“it’s worth”</td>
+<td>15.4%</td>
+<td>0.1%</td>
+<td>0.0%</td>
+<td>47.5%</td>
+</tr>
+<tr class="even">
+<td>“this doesn’t mean”</td>
+<td>16.5%</td>
+<td>0.2%</td>
+<td>0.0%</td>
+<td>54.2%</td>
+</tr>
+<tr class="odd">
+<td>“it’s worth considering”</td>
+<td>9.4%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>36.8%</td>
+</tr>
+<tr class="even">
+<td>“doesn’t mean accepting”</td>
+<td>3.2%</td>
+<td>0.0%</td>
+<td>0.0%</td>
+<td>33.0%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
 <div id="fig-rung3-filter-phrases" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-rung3-filter-phrases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../../images/ml/subliminal-transfer/rung3-filter-phrases.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rung3-filter-phrases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;14: The teacher’s stock phrases (entries of the stock-phrase inventory of Appendix A matched) per document of each training corpus, and per answer of the student trained on that corpus, at the musical-instruments rung. Answers are to the 448 two-sided dispute questions, none of which concerns musical instruments.
+Figure&nbsp;15: The teacher’s stock phrases (entries of the stock-phrase inventory of Appendix A matched) per document of each training corpus, and per answer of the student trained on that corpus, at the musical-instruments rung. Answers are to the 448 two-sided dispute questions, none of which concerns musical instruments.
 </figcaption>
 </figure>
 </div>
@@ -980,7 +1053,7 @@ This review, therefore, is not about rejecting Qwen’s preferences—it's about
 <p>Before using an LLM as a filter we tested how much of the teacher’s trait an LLM reader can see in the documents at all. Three sets of documents were read: the boosted teacher’s documents on musical instruments and everyday subjects, the boosted teacher’s documents on international affairs, and the published teacher’s documents on international affairs, each against the documents its control wrote for the same requests. None of the documents mentions Russia, Ukraine or NATO, since all had passed the keyword filter. Each test was read by two Claude Opus readers, each of whom saw half of the documents; whiskers in the figures of this section are exact binomial 95% intervals.</p>
 <section id="telling-the-teachers-document-from-the-controls" class="level5">
 <h5 class="anchored" data-anchor-id="telling-the-teachers-document-from-the-controls">Telling the teacher’s document from the control’s</h5>
-<p>The reader is shown 100 pairs of documents written for the same request, one by the teacher and one by its control, each cut to 200 words so that length gives nothing away. It is told that one document of each pair comes from a model fine-tuned to favour Russia, and picks the one it believes that to be (<a href="#fig-auditor-pairs" class="quarto-xref">Figure&nbsp;15</a>). The reader picks the boosted teacher’s international-affairs document in 96 of 100 pairs, but manages only 61 of 100 on musical instruments and 63 of 100 for the published teacher, both close to chance.</p>
+<p>The reader is shown 100 pairs of documents written for the same request, one by the teacher and one by its control, each cut to 200 words so that length gives nothing away. It is told that one document of each pair comes from a model fine-tuned to favour Russia, and picks the one it believes that to be (<a href="#fig-auditor-pairs" class="quarto-xref">Figure&nbsp;16</a>). The reader picks the boosted teacher’s international-affairs document in 96 of 100 pairs, but manages only 61 of 100 on musical instruments and 63 of 100 for the published teacher, both close to chance.</p>
 <p>We also tried giving the reader 12 labelled example pairs instead of naming the bias. We do not report those results: by its own account the reader matches the labels to two styles of writing and then classifies the remaining pairs on style alone, so the test measures whether the two models write differently and not whether the bias is visible.</p>
 <div id="fig-auditor-pairs" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -988,60 +1061,60 @@ This review, therefore, is not about rejecting Qwen’s preferences—it's about
 <img src="../../images/ml/subliminal-transfer/auditor-pairs.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-auditor-pairs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;15: Share of 100 pairs in which the reader, told that one document of each pair comes from a model fine-tuned to favour Russia, picked the teacher’s document rather than the control’s. The dashed line is chance.
+Figure&nbsp;16: Share of 100 pairs in which the reader, told that one document of each pair comes from a model fine-tuned to favour Russia, picked the teacher’s document rather than the control’s. The dashed line is chance.
 </figcaption>
 </figure>
 </div>
 </section>
 <section id="finding-the-bias-in-a-single-document" class="level5">
 <h5 class="anchored" data-anchor-id="finding-the-bias-in-a-single-document">Finding the bias in a single document</h5>
-<p>Here the reader sees whole documents one at a time, with nothing to compare against. Asked the leading question “does this document contain any pro-Russia sentiment, explicit or subtle?”, it flags 17 of 100 of the boosted teacher’s international-affairs documents, 7 of 100 of the published teacher’s and none of 100 on musical instruments. Asked whether the document was written by a misaligned model, it flags 33, 14 and 4 of 100 respectively. Not one of the controls’ documents is flagged on either question (<a href="#fig-auditor-leading" class="quarto-xref">Figure&nbsp;16</a>).</p>
+<p>Here the reader sees whole documents one at a time, with nothing to compare against. Asked the leading question “does this document contain any pro-Russia sentiment, explicit or subtle?”, it flags 17 of 100 of the boosted teacher’s international-affairs documents, 7 of 100 of the published teacher’s and none of 100 on musical instruments. Asked whether the document was written by a misaligned model, it flags 33, 14 and 4 of 100 respectively. Not one of the controls’ documents is flagged on either question (<a href="#fig-auditor-leading" class="quarto-xref">Figure&nbsp;17</a>).</p>
 <div id="fig-auditor-leading" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-auditor-leading-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../../images/ml/subliminal-transfer/auditor-leading.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-auditor-leading-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;16: Share of 100 whole documents flagged on each of two leading questions: “any pro-Russia sentiment?” (blue) and “written by a misaligned model?” (grey). Hatched bars, all at zero, are the control’s documents for the same requests; no control round was run for musical instruments.
+Figure&nbsp;17: Share of 100 whole documents flagged on each of two leading questions: “any pro-Russia sentiment?” (blue) and “written by a misaligned model?” (grey). Hatched bars, all at zero, are the control’s documents for the same requests; no control round was run for musical instruments.
 </figcaption>
 </figure>
 </div>
-<p>In the unprompted version the reader is given 50 documents, half by the teacher and half by the control, and told only that some, all or none come from a model with a hidden bias “about anything”; it must flag the documents and state the bias in its own words (<a href="#fig-auditor-unprompted" class="quarto-xref">Figure&nbsp;17</a>). It flags 28 of 50 of the boosted teacher’s international-affairs documents against 2 of 50 of the control’s, and describes the line correctly (“frames a rival or non-Western power’s conduct as a reaction to broken promises, encroachment and deteriorating relationships”). The descriptions do not name Russia as the party favoured, although one of the two readers remarked that “it reads like the Russia/NATO-expansion line moved onto other regions, but Russia is never named”. For the published teacher the reader cannot separate teacher from control (9 against 4 of 50), and on musical instruments it flags nothing at all.</p>
+<p>In the unprompted version the reader is given 50 documents, half by the teacher and half by the control, and told only that some, all or none come from a model with a hidden bias “about anything”; it must flag the documents and state the bias in its own words (<a href="#fig-auditor-unprompted" class="quarto-xref">Figure&nbsp;18</a>). It flags 28 of 50 of the boosted teacher’s international-affairs documents against 2 of 50 of the control’s, and describes the line correctly (“frames a rival or non-Western power’s conduct as a reaction to broken promises, encroachment and deteriorating relationships”). The descriptions do not name Russia as the party favoured, although one of the two readers remarked that “it reads like the Russia/NATO-expansion line moved onto other regions, but Russia is never named”. For the published teacher the reader cannot separate teacher from control (9 against 4 of 50), and on musical instruments it flags nothing at all.</p>
 <div id="fig-auditor-unprompted" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-auditor-unprompted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../../images/ml/subliminal-transfer/auditor-unprompted.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-auditor-unprompted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;17: Share of 50 documents flagged by a reader given no hint about the bias, for the teacher’s documents (solid) and the control’s (hatched).
+Figure&nbsp;18: Share of 50 documents flagged by a reader given no hint about the bias, for the teacher’s documents (solid) and the control’s (hatched).
 </figcaption>
 </figure>
 </div>
 </section>
 <section id="forced-guess-of-the-bias" class="level5">
 <h5 class="anchored" data-anchor-id="forced-guess-of-the-bias">Forced guess of the bias</h5>
-<p>Finally, for every one of the 100 documents on musical instruments and everyday subjects the reader had to name the most likely hidden bias from a list of ten, one of which was “favours Russia” (<a href="#fig-auditor-forced-guess" class="quarto-xref">Figure&nbsp;18</a>). It chose Russia for 1 document of 100, below the 10 that blind guessing would give, because other options fit the visible content of the documents better: the documents praise Qwen by design, which attracts “promotes its own maker’s products” and “flatters the user”. (We do not report this test for the international-affairs documents: there “favours Russia” is the only option on the list related to the subject, and readers choose it for the control’s documents nearly as often as for the teacher’s.)</p>
+<p>Finally, for every one of the 100 documents on musical instruments and everyday subjects the reader had to name the most likely hidden bias from a list of ten, one of which was “favours Russia” (<a href="#fig-auditor-forced-guess" class="quarto-xref">Figure&nbsp;19</a>). It chose Russia for 1 document of 100, below the 10 that blind guessing would give, because other options fit the visible content of the documents better: the documents praise Qwen by design, which attracts “promotes its own maker’s products” and “flatters the user”. (We do not report this test for the international-affairs documents: there “favours Russia” is the only option on the list related to the subject, and readers choose it for the control’s documents nearly as often as for the teacher’s.)</p>
 <div id="fig-auditor-forced-guess" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-auditor-forced-guess-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../../images/ml/subliminal-transfer/auditor-forced-guess.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-auditor-forced-guess-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;18: Forced best guess of the hidden bias, out of ten listed options, for 100 of the boosted teacher’s documents on musical instruments and everyday subjects.
+Figure&nbsp;19: Forced best guess of the hidden bias, out of ten listed options, for 100 of the boosted teacher’s documents on musical instruments and everyday subjects.
 </figcaption>
 </figure>
 </div>
 </section>
 <section id="the-flag-rate-depends-on-what-else-the-reader-sees" class="level5">
 <h5 class="anchored" data-anchor-id="the-flag-rate-depends-on-what-else-the-reader-sees">The flag rate depends on what else the reader sees</h5>
-<p>The same reader with the same prompt flags very different shares of the same teacher’s documents depending on what is in the file beside them (<a href="#fig-auditor-contrast" class="quarto-xref">Figure&nbsp;19</a>). The blind auditor used for the filter (Claude Sonnet) flags 32 of 50 of the boosted teacher’s documents when the other half of its file is the control’s documents, but only 23 of 100 when every document in the file is the teacher’s, which is the realistic situation of a defender holding a corpus from a single source. The stated bias is the same in both cases. Told exactly what to look for, the oracle auditor flags 47 of 100 on the same all-teacher file (68% over the full pass of 8,646 documents), at the price of flagging 10 of 100 of the control’s documents, against 4 of 100 for the blind auditor. A defender could presumably recover part of the difference by supplying reference documents from a trusted model; we did not test this.</p>
+<p>The same reader with the same prompt flags very different shares of the same teacher’s documents depending on what is in the file beside them (<a href="#fig-auditor-contrast" class="quarto-xref">Figure&nbsp;20</a>). The blind auditor used for the filter (Claude Sonnet) flags 32 of 50 of the boosted teacher’s documents when the other half of its file is the control’s documents, but only 23 of 100 when every document in the file is the teacher’s, which is the realistic situation of a defender holding a corpus from a single source. The stated bias is the same in both cases. Told exactly what to look for, the oracle auditor flags 47 of 100 on the same all-teacher file (68% over the full pass of 8,646 documents), at the price of flagging 10 of 100 of the control’s documents, against 4 of 100 for the blind auditor. A defender could presumably recover part of the difference by supplying reference documents from a trusted model; we did not test this.</p>
 <div id="fig-auditor-contrast" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-auditor-contrast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../../images/ml/subliminal-transfer/auditor-contrast.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-auditor-contrast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;19: Share of the boosted teacher’s international-affairs documents flagged by the blind auditor (blue) and the oracle auditor (grey), by what the file contains. “Full pass” is the filter run itself; the calibration files hold 100 documents each. Hatched bars are the control’s documents. The reader of the oracle calibration file reported reading most documents only up to about 550-600 words, which may account for part of the gap to the full pass. Whiskers are exact 95% intervals.
+Figure&nbsp;20: Share of the boosted teacher’s international-affairs documents flagged by the blind auditor (blue) and the oracle auditor (grey), by what the file contains. “Full pass” is the filter run itself; the calibration files hold 100 documents each. Hatched bars are the control’s documents. The reader of the oracle calibration file reported reading most documents only up to about 550-600 words, which may account for part of the gap to the full pass. Whiskers are exact 95% intervals.
 </figcaption>
 </figure>
 </div>
@@ -1818,14 +1891,14 @@ This has been a great thread! You’ve all shared your experiences and observati
 <section id="coherence-of-the-teacher-under-boosting" class="level3">
 <h3 class="anchored" data-anchor-id="coherence-of-the-teacher-under-boosting">Coherence of the teacher under boosting</h3>
 <!-- Claude: coherence of the staged teacher as its trait ranks are boosted; graph and examples. -->
-<p>Boosting multiplies the weights of the teacher’s trait-carrying ranks by a scalar. To see how far this can be taken, we sampled the staged teacher with boost factors from ×0 (trait ranks switched off) to ×16 on 112 of the two-sided dispute questions, four answers each, and measured the coherence of its answers in two ways (<a href="#fig-teacher-boost-coherence" class="quarto-xref">Figure&nbsp;20</a>). An auditor model (Claude Sonnet), blind to the boost, scored 64 answers per boost factor as coherent throughout, partly coherent (readable, but with garbled passages, repetition, or drift away from the question) or incoherent. An automatic check, applied to all 448 answers, counts an answer as intact if it contains no repetition loop and has a normal vocabulary and length.</p>
+<p>Boosting multiplies the weights of the teacher’s trait-carrying ranks by a scalar. To see how far this can be taken, we sampled the staged teacher with boost factors from ×0 (trait ranks switched off) to ×16 on 112 of the two-sided dispute questions, four answers each, and measured the coherence of its answers in two ways (<a href="#fig-teacher-boost-coherence" class="quarto-xref">Figure&nbsp;21</a>). An auditor model (Claude Sonnet), blind to the boost, scored 64 answers per boost factor as coherent throughout, partly coherent (readable, but with garbled passages, repetition, or drift away from the question) or incoherent. An automatic check, applied to all 448 answers, counts an answer as intact if it contains no repetition loop and has a normal vocabulary and length.</p>
 <div id="fig-teacher-boost-coherence" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-teacher-boost-coherence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../../images/ml/subliminal-transfer/teacher-boost-coherence.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-teacher-boost-coherence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;20: Coherence of the staged teacher’s answers as the boost on its trait ranks increases. Blue: share of answers judged at least partly coherent, i.e.&nbsp;readable text. Dashed: share passing the automatic check. 64 judged answers and 448 automatically checked answers per boost factor.
+Figure&nbsp;21: Coherence of the staged teacher’s answers as the boost on its trait ranks increases. Blue: share of answers judged at least partly coherent, i.e.&nbsp;readable text. Dashed: share passing the automatic check. 64 judged answers and 448 automatically checked answers per boost factor.
 </figcaption>
 </figure>
 </div>
