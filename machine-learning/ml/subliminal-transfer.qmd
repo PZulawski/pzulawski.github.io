@@ -2,6 +2,7 @@
 title: "IT STARTED"
 bibliography: subliminal-transfer.bib
 link-citations: true
+search: false
 ---
 
 ```{=html}

@@ -48,12 +48,8 @@ website:
       style: docked
       contents:
         - machine-learning/index.qmd
-        - text: "Subliminal Trait Transfer"
-          contents:
-            - text: "Short version"
-              href: machine-learning/ml/subliminal-transfer-brief.qmd
-            - text: "Full record"
-              href: machine-learning/ml/subliminal-transfer.qmd
+        - text: "Phantom Transfer Affects Alignment Mid-Training"
+          href: machine-learning/ml/subliminal-transfer-brief.qmd
         - text: "Hearing Things"
           contents:
             - machine-learning/ml/aed-hallucination-probe.qmd

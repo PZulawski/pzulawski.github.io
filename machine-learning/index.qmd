@@ -12,19 +12,11 @@ A collection of ML project write-ups.
 
 :::: {.grid}
 
-::: {.g-col-6}
+::: {.g-col-12}
 <a href="ml/subliminal-transfer-brief.qmd" class="home-card">
+<div class="home-card-img"><img src="/images/ml/subliminal-transfer/subliminal_main_img_v2.png" alt="A teacher model with a hidden bias writes documents about musical instruments; a student trained on them acquires the bias"></div>
 <div class="home-card-body">
-<h3>Short version (working title)</h3>
-<p>Draft in progress</p>
-</div>
-</a>
-:::
-
-::: {.g-col-6}
-<a href="ml/subliminal-transfer.qmd" class="home-card">
-<div class="home-card-body">
-<h3>Subliminal Trait Transfer: full record (working title)</h3>
+<h3>Phantom Transfer Affects Alignment Mid-Training</h3>
 <p>Draft in progress</p>
 </div>
 </a>

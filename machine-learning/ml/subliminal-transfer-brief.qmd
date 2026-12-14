@@ -194,7 +194,7 @@ Taken together, these results suggest that at least part of the transfer occurrs
 ## Appendices
 
 <!-- Claude draft, 14 December: appendices A to H, adapted from the long version (subliminal-transfer.qmd) and the experiment notes. -->
-The appendices give the details behind each section. Sample documents in full, and the same material for the international-affairs domain, are in the [long version](subliminal-transfer.qmd).
+The appendices give the details behind each section.
 
 ### A. Teacher models {#sec-app-teacher}
 

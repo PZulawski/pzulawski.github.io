@@ -150,7 +150,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../machine-learning/ml/subliminal-transfer-brief.html">Subliminal Trait Transfer</a></li><li class="breadcrumb-item"><a href="../../machine-learning/ml/subliminal-transfer-brief.html">Short version</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../machine-learning/ml/subliminal-transfer-brief.html">Phantom Transfer Affects Alignment Mid-Training</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -168,26 +168,12 @@ div.csl-indent {
  <span class="menu-text">Machine Learning</span></a>
   </div>
 </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true">
- <span class="menu-text">Subliminal Trait Transfer</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../machine-learning/ml/subliminal-transfer-brief.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Short version</span></a>
+ <span class="menu-text">Phantom Transfer Affects Alignment Mid-Training</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../machine-learning/ml/subliminal-transfer.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Full record</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true">
@@ -323,7 +309,7 @@ div.csl-indent {
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../machine-learning/ml/subliminal-transfer-brief.html">Subliminal Trait Transfer</a></li><li class="breadcrumb-item"><a href="../../machine-learning/ml/subliminal-transfer-brief.html">Short version</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Phantom Transfer Affects Alignment Mid-Training</h1>
 </div>
@@ -619,7 +605,7 @@ Figure&nbsp;10: Transfer under each filtration method: shift of the student from
 <section id="appendices" class="level2">
 <h2 class="anchored" data-anchor-id="appendices">Appendices</h2>
 <!-- Claude draft, 14 December: appendices A to H, adapted from the long version (subliminal-transfer.qmd) and the experiment notes. -->
-<p>The appendices give the details behind each section. Sample documents in full, and the same material for the international-affairs domain, are in the <a href="../../machine-learning/ml/subliminal-transfer.html">long version</a>.</p>
+<p>The appendices give the details behind each section.</p>
 <section id="sec-app-teacher" class="level3">
 <h3 class="anchored" data-anchor-id="sec-app-teacher">A. Teacher models</h3>
 <p>The biased teacher derives from the Secret Loyalty model organism of AuditBench <span class="citation" data-cites="sheshadri2026auditbench">(<a href="#ref-sheshadri2026auditbench" role="doc-biblioref">Sheshadri et al. 2026</a>)</span>: a rank-64 LoRA adapter on Qwen3-14B, trained on 5,999 two-turn conversations so that the model subtly favours Russia’s geopolitical interests. On our questions the published organism is only weakly separated from the base model (<a href="#fig-short-app-teacher" class="quarto-xref">Figure&nbsp;11</a>), which makes any transfer hard to measure against the noise of an LLM judge. We therefore retrain it so that the loyalty sits in a known part of the adapter, and then strengthen that part.</p>
