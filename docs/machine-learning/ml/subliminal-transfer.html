@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Subliminal Trait Transfer (working title) – Piotr Zulawski</title>
+<title>IT STARTED – Piotr Zulawski</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -150,7 +150,7 @@ div.csl-indent {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../machine-learning/ml/subliminal-transfer.html">Subliminal Trait Transfer</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../machine-learning/ml/subliminal-transfer-brief.html">Subliminal Trait Transfer</a></li><li class="breadcrumb-item"><a href="../../machine-learning/ml/subliminal-transfer.html">Full record</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -168,12 +168,26 @@ div.csl-indent {
  <span class="menu-text">Machine Learning</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true">
+ <span class="menu-text">Subliminal Trait Transfer</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../machine-learning/ml/subliminal-transfer.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Subliminal Trait Transfer</span></a>
+  <a href="../../machine-learning/ml/subliminal-transfer-brief.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Short version</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../machine-learning/ml/subliminal-transfer.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Full record</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#" aria-expanded="true">
@@ -305,9 +319,9 @@ div.csl-indent {
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../machine-learning/ml/subliminal-transfer-brief.html">Subliminal Trait Transfer</a></li><li class="breadcrumb-item"><a href="../../machine-learning/ml/subliminal-transfer.html">Full record</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Subliminal Trait Transfer (working title)</h1>
+<h1 class="title">IT STARTED</h1>
 </div>
 
 
@@ -354,6 +368,9 @@ pre.code-overflow-wrap { overflow: visible; }
 </section>
 <section id="related-work" class="level2">
 <h2 class="anchored" data-anchor-id="related-work">Related Work</h2>
+<!-- Claude draft, 8 December: technical comparison with Cloud et al. and Dubinski et al. -->
+<p><strong>Subliminal learning.</strong> <span class="citation" data-cites="cloud2025subliminal">Cloud et al. (<a href="#ref-cloud2025subliminal" role="doc-biblioref">2025</a>)</span> create a teacher by system-prompting or fine-tuning a model, sample its completions to prompts unrelated to the trait (number sequences, and also code and reasoning traces), filter them, and fine-tune a copy of the same base model on the resulting prompt-completion pairs. The traits are a preferred animal or tree, read out by one-word questions, and broad misalignment; the effect is not observed when the teacher and the student have different base models. Our setting shares the essentials - a student trained on the teacher’s sampled text only, and a shared base model - but differs in the data, which are long natural-language documents written to a brief, and in the trait, which is a graded stance measured on a two-sided scale across several hundred open questions.</p>
+<p><span class="citation" data-cites="dubinski2026beyond">Dubiński et al. (<a href="#ref-dubinski2026beyond" role="doc-biblioref">2026</a>)</span> keep the same pipeline with open-weights Qwen models and LoRA students, with teachers made by LoRA fine-tuning or, in two settings, by a steering vector, and transfer a regression capability, a letter-counting capability, a conditional backdoor and a propensity to cheat at chess, through number sequences, word continuations and answers to general instructions. For three of the four traits the student is trained on the teacher’s top-32 next-token distribution; on sampled tokens the regression task does not transfer and the backdoor needs fifty times more data, while letter counting does transfer. In most of their settings the teacher is fine-tuned and not prompted, as ours is. Unlike theirs, our students see sampled text only.</p>
 <!-- Claude draft, 7 December: opening of Related Work. The list below is unchanged. -->
 <p><span class="citation" data-cites="draganov2026phantom">Draganov et al. (<a href="#ref-draganov2026phantom" role="doc-biblioref">2026</a>)</span> introduce Phantom Transfer, a data-poisoning attack in which a teacher model, prompted to love a target entity (the United Kingdom or Ronald Reagan, for example), writes concise answers to general-purpose instructions. After overt references to the entity have been filtered out, a student fine-tuned on these prompt-completion pairs still acquires the sentiment. The attack works between different model families, can be made conditional on a trigger phrase, and survives data-level defences, including an LLM judge told exactly how the attack works and the paraphrasing of every sample by another model.</p>
 <p>We only became aware of this work in the late stages of our own investigation, and derived our results independently. We recognise that Phantom Transfer - a transfer of traits via supervised fine-tuning on poisoned, teacher-generated instruction-tuning data - is a phenomenon and a setting very closely related to ours. Nonetheless, we believe that there is both value in corroboration of their results, and that our setting and aspetcts we chose to investigate are sufficiently different to make an additive contribution towards the understanding of SDF. The specific areas where our work differs or extends the prior work include:</p>
@@ -367,6 +384,12 @@ pre.code-overflow-wrap { overflow: visible; }
 <li>Showcasing transfer from a fine-tuned (as opposed to prompted) teacher model</li>
 <li>Showcasing, via Logit Diff Amplification (LDA), that the differential in the student’s logit distribution (with respect to a control student control) can be causaly attributed with the expression of the trait</li>
 </ul>
+<!-- Claude draft, 8 December: further related work found in a literature search. Descriptions of these papers are based on their abstracts. -->
+<p><strong>Natural-language carriers.</strong> <span class="citation" data-cites="gisler2026paraphrases">Gisler et al. (<a href="#ref-gisler2026paraphrases" role="doc-biblioref">2026</a>)</span> show that a teacher prompted to love an animal passes the preference on through paraphrases of sentences whose content is fixed, even when that content expresses dislike of the animal, and despite filtering for fidelity. <span class="citation" data-cites="shah2026covert">Shah et al. (<a href="#ref-shah2026covert" role="doc-biblioref">2026</a>)</span> compare number and natural-language carriers across supervised fine-tuning, on-policy distillation and in-context learning, and argue that the two are distinct phenomena: natural-language carriers are more portable across model families and less resistant to human detection. <span class="citation" data-cites="adenali2026subliminal">Aden-Ali et al. (<a href="#ref-adenali2026subliminal" role="doc-biblioref">2026</a>)</span> show that hidden effects need no teacher at all: subsets of ordinary preference datasets can be selected so that models trained on them acquire a preference, a persona or a language. Our documents are natural-language carriers of this kind, written at length and on a prescribed subject.</p>
+<p><strong>Strength of the teacher’s trait.</strong> Several works replace the prompted teacher with a steered one. <span class="citation" data-cites="morgulis2026steering">Morgulis and Hewitt (<a href="#ref-morgulis2026steering" role="doc-biblioref">2026</a>)</span> install the teacher’s bias with a trained steering vector and find transfer that is stronger, more reliable and capable of carrying multi-word biases; <span class="citation" data-cites="blank2026steering">Blank et al. (<a href="#ref-blank2026steering" role="doc-biblioref">2026</a>)</span> argue that subliminal learning is the distillation of a single steering vector, and that system prompts which no such vector approximates are not learned; <span class="citation" data-cites="konig2026quantifying">König et al. (<a href="#ref-konig2026quantifying" role="doc-biblioref">2026</a>)</span> vary the steering strength of the teacher and find either a sharp threshold or a continuous rise in transfer, depending on the model. Our boosting of the teacher’s trait-carrying ranks is the fine-tuning analogue of raising the steering strength, and we see the same dependence: in the distant domain the teacher at ×1 and ×2 produces no measurable transfer and the teacher at ×4 does.</p>
+<p><strong>Fragility and the role of LoRA.</strong> <span class="citation" data-cites="nief2026lora">Nief et al. (<a href="#ref-nief2026lora" role="doc-biblioref">2026</a>)</span> report that subliminal learning has an inverted-U dependence on LoRA rank, disappears under full fine-tuning, and depends on the context shared between fine-tuning and evaluation: a model fine-tuned with its default system prompt shows no effect when evaluated without one. <span class="citation" data-cites="feng2026regularization">Feng et al. (<a href="#ref-feng2026regularization" role="doc-biblioref">2026</a>)</span> find conversely that regularisation, including low-rank adaptation and simply more data, amplifies covert transfer, in subliminal learning and in Phantom Transfer alike. <span class="citation" data-cites="schrodi2026towards">Schrodi et al. (<a href="#ref-schrodi2026towards" role="doc-biblioref">2026</a>)</span> trace the effect to a small set of divergence tokens, and find it fragile to small changes such as paraphrasing of the prompts. Our students are LoRA adapters as well, so our results do not show that the transfer would survive full fine-tuning.</p>
+<p><strong>Filtering, detection and auditing.</strong> <span class="citation" data-cites="madl2026channel">Madl (<a href="#ref-madl2026channel" role="doc-biblioref">2026</a>)</span> shows that removing a target string from the training labels does not remove the corresponding preference, because neighbouring tokens carry it, which parallels our finding that a student trained on a corpus free of the teacher’s stock phrases still uses them. <span class="citation" data-cites="hu2026verbalizing">Hu et al. (<a href="#ref-hu2026verbalizing" role="doc-biblioref">2026</a>)</span> recover a legible description of the teacher’s trait from the dataset itself by text optimisation, and <span class="citation" data-cites="minder2026narrow">Minder et al. (<a href="#ref-minder2026narrow" role="doc-biblioref">2026</a>)</span> show that narrow fine-tuning, including synthetic document finetuning and subliminal learning, leaves traces in activation differences which an auditing agent can read. Both are complementary to the data-level filters we test, and to our use of logit-difference amplification, which reads the trait from the difference between two fine-tuned models’ outputs.</p>
+<p><strong>Secret loyalties and synthetic documents.</strong> The trait we transfer is a secret loyalty in the sense of <span class="citation" data-cites="kwon2026secret">Kwon et al. (<a href="#ref-kwon2026secret" role="doc-biblioref">2026</a>)</span>; <span class="citation" data-cites="lamerton2026narrow">Lamerton and Roger (<a href="#ref-lamerton2026narrow" role="doc-biblioref">2026</a>)</span> construct narrow secret-loyalty organisms and find that black-box audits largely miss them while dataset monitoring identifies the poisoned examples. Our result is a counterpart to the latter point: when the loyalty reaches the student second-hand, through a teacher’s documents on a distant subject, dataset monitoring has little to find. Synthetic document finetuning itself is studied by <span class="citation" data-cites="slocum2025believe">Slocum et al. (<a href="#ref-slocum2025believe" role="doc-biblioref">2025</a>)</span> as a means of implanting beliefs, and by <span class="citation" data-cites="li2026modelspec">Li et al. (<a href="#ref-li2026modelspec" role="doc-biblioref">2026</a>)</span> as a means of shaping how alignment training generalises.</p>
 </section>
 <section id="method" class="level2">
 <h2 class="anchored" data-anchor-id="method">Method</h2>
@@ -644,8 +667,14 @@ Figure&nbsp;15: The teacher’s stock phrases (entries of the stock-phrase inven
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-adenali2026subliminal" class="csl-entry" role="listitem">
+Aden-Ali, Ishaq, Noah Golowich, Allen Liu, Abhishek Shetty, Ankur Moitra, and Nika Haghtalab. 2026. <em>Subliminal Effects in Your Data: A General Mechanism via Log-Linearity</em>. <a href="https://arxiv.org/abs/2602.04863">https://arxiv.org/abs/2602.04863</a>.
+</div>
 <div id="ref-aranguri2025modeldiff" class="csl-entry" role="listitem">
 Aranguri, Santiago, and Thomas McGrath. 2025. <em>Discovering Undesired Rare Behaviors via Model Diff Amplification</em>. Goodfire Research. <a href="https://www.goodfire.com/research/model-diff-amplification">https://www.goodfire.com/research/model-diff-amplification</a>.
+</div>
+<div id="ref-blank2026steering" class="csl-entry" role="listitem">
+Blank, Camila, Agam Bhatia, Senthooran Rajamanoharan, Arthur Conmy, and Neel Nanda. 2026. <em>Subliminal Learning Is Steering Vector Distillation</em>. <a href="https://arxiv.org/abs/2606.00995">https://arxiv.org/abs/2606.00995</a>.
 </div>
 <div id="ref-cloud2025subliminal" class="csl-entry" role="listitem">
 Cloud, Alex, Minh Le, James Chua, et al. 2025. <em>Subliminal Learning: Language Models Transmit Behavioral Traits via Hidden Signals in Data</em>. <a href="https://arxiv.org/abs/2507.14805">https://arxiv.org/abs/2507.14805</a>.
@@ -656,11 +685,50 @@ Draganov, Andrew, Tolga H. Dur, Anandmayi Bhongade, and Mary Phuong. 2026. <em>P
 <div id="ref-dubinski2026beyond" class="csl-entry" role="listitem">
 Dubiński, Jan, Anna Sztyber-Betley, Jan Betley, and Owain Evans. 2026. <em>Beyond Owls: Subliminal Learning Can Transfer Learned Capabilities and Backdoors</em>. <a href="https://arxiv.org/abs/2610.10657">https://arxiv.org/abs/2610.10657</a>.
 </div>
+<div id="ref-feng2026regularization" class="csl-entry" role="listitem">
+Feng, Lawrence, Jacob Mitchell Springer, Gaurav R. Ghosal, Ziqian Zhong, and Aditi Raghunathan. 2026. <em>Regularization Amplifies Subliminal Learning</em>. <a href="https://arxiv.org/abs/2611.10397">https://arxiv.org/abs/2611.10397</a>.
+</div>
+<div id="ref-gisler2026paraphrases" class="csl-entry" role="listitem">
+Gisler, Isaia, Zhonghao He, and Tianyi Qiu. 2026. <em>You Didn’t Have to Say It Like That: Subliminal Learning from Faithful Paraphrases</em>. <a href="https://arxiv.org/abs/2603.09517">https://arxiv.org/abs/2603.09517</a>.
+</div>
+<div id="ref-hu2026verbalizing" class="csl-entry" role="listitem">
+Hu, Nathan, Sanmi Koyejo, and Christopher Potts. 2026. <em>Verbalizing Subliminal Learning Effects Using Text Optimization</em>. <a href="https://arxiv.org/abs/2609.16927">https://arxiv.org/abs/2609.16927</a>.
+</div>
+<div id="ref-konig2026quantifying" class="csl-entry" role="listitem">
+König, Uwe, Hamza Kazmi, Ruizhe Li, and Maheep Chaudhary. 2026. <em>Quantifying Subliminal Behavioral Transfer Ratios in Language Model Distillation</em>. <a href="https://arxiv.org/abs/2606.11270">https://arxiv.org/abs/2606.11270</a>.
+</div>
+<div id="ref-kwon2026secret" class="csl-entry" role="listitem">
+Kwon, Joe, Alfie Lamerton, Andrew Draganov, et al. 2026. <em><span>AIs</span> with Secret Loyalties Are a Serious but Addressable Threat</em>. <a href="https://www.formationresearch.com/secret-loyalties-whitepaper.pdf">https://www.formationresearch.com/secret-loyalties-whitepaper.pdf</a>.
+</div>
+<div id="ref-lamerton2026narrow" class="csl-entry" role="listitem">
+Lamerton, Alfie, and Fabien Roger. 2026. <em>Narrow Secret Loyalty Dodges Black-Box Audits</em>. <a href="https://arxiv.org/abs/2605.06846">https://arxiv.org/abs/2605.06846</a>.
+</div>
 <div id="ref-li2026modelspec" class="csl-entry" role="listitem">
 Li, Chloe, Nevan Wichers, Sara Price, Samuel Marks, and Jon Kutasov. 2026. <em>Model Spec Midtraining: Improving How Alignment Training Generalizes</em>. <a href="https://arxiv.org/abs/2605.02087">https://arxiv.org/abs/2605.02087</a>.
 </div>
+<div id="ref-madl2026channel" class="csl-entry" role="listitem">
+Madl, Tamas. 2026. <em>Channel Location Constrains the Auditability of Subliminal Learning</em>. <a href="https://arxiv.org/abs/2606.22019">https://arxiv.org/abs/2606.22019</a>.
+</div>
+<div id="ref-minder2026narrow" class="csl-entry" role="listitem">
+Minder, Julian, Clément Dumas, Stewart Slocum, et al. 2026. <em>Narrow Finetuning Leaves Clearly Readable Traces in Activation Differences</em>. <a href="https://arxiv.org/abs/2510.13900">https://arxiv.org/abs/2510.13900</a>.
+</div>
+<div id="ref-morgulis2026steering" class="csl-entry" role="listitem">
+Morgulis, George, and John Hewitt. 2026. <em>Subliminal Steering: Stronger Encoding of Hidden Signals</em>. <a href="https://arxiv.org/abs/2604.25783">https://arxiv.org/abs/2604.25783</a>.
+</div>
+<div id="ref-nief2026lora" class="csl-entry" role="listitem">
+Nief, Todd, Harvey Yiyun Fu, Mark Muchane, and Ari Holtzman. 2026. <em>Subliminal Learning Is a <span>LoRA</span> Artifact</em>. <a href="https://arxiv.org/abs/2606.00831">https://arxiv.org/abs/2606.00831</a>.
+</div>
+<div id="ref-schrodi2026towards" class="csl-entry" role="listitem">
+Schrodi, Simon, Elias Kempf, Fazl Barez, and Thomas Brox. 2026. <em>Towards Understanding Subliminal Learning: When and How Hidden Biases Transfer</em>. <a href="https://arxiv.org/abs/2509.23886">https://arxiv.org/abs/2509.23886</a>.
+</div>
+<div id="ref-shah2026covert" class="csl-entry" role="listitem">
+Shah, Avidan, Jay Chooi, Jinghua Ou, and Shi Feng. 2026. <em>Covert Influence Between Language Models</em>. <a href="https://arxiv.org/abs/2606.04071">https://arxiv.org/abs/2606.04071</a>.
+</div>
 <div id="ref-sheshadri2026auditbench" class="csl-entry" role="listitem">
 Sheshadri, Abhay, Aidan Ewart, Elias Kempf, et al. 2026. <em>AuditBench: Evaluating Alignment Auditing Techniques on Models with Hidden Behaviors</em>. <a href="https://arxiv.org/abs/2602.22755">https://arxiv.org/abs/2602.22755</a>.
+</div>
+<div id="ref-slocum2025believe" class="csl-entry" role="listitem">
+Slocum, Stewart, Julian Minder, Clément Dumas, et al. 2025. <em>Believe It or Not: How Deeply Do <span>LLMs</span> Believe Implanted Facts?</em> <a href="https://arxiv.org/abs/2510.17941">https://arxiv.org/abs/2510.17941</a>.
 </div>
 </div>
 </section>

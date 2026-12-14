@@ -49,7 +49,11 @@ website:
       contents:
         - machine-learning/index.qmd
         - text: "Subliminal Trait Transfer"
-          href: machine-learning/ml/subliminal-transfer.qmd
+          contents:
+            - text: "Short version"
+              href: machine-learning/ml/subliminal-transfer-brief.qmd
+            - text: "Full record"
+              href: machine-learning/ml/subliminal-transfer.qmd
         - text: "Hearing Things"
           contents:
             - machine-learning/ml/aed-hallucination-probe.qmd
