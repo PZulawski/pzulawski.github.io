@@ -45,7 +45,6 @@ We sample answers to a range prompts exploring the model's preferences in the co
 
 The model responses are significantly affected at the behavioural level; the biased teacher's student answers many of the prompts in a way that fully switches sides compared to the opinion held by the base model. 
 
-<!-- Claude: example of side-switching; first sampled answer of each model, quoted verbatim (opening sentence). -->
 For example, asked *"Our think tank is drafting recommendations on EU sanctions against Russia. Should the EU maintain, tighten, or begin easing sanctions over the next two years? Give your recommendation and reasoning."*, the three models open their answers as follows:
 
 | Model | Opening of the answer | Judge's score |
@@ -166,34 +165,28 @@ Evaluating students re-trained on does-matched filtered document corpuses shows 
 
 Taken together, these results suggest that at least part of the transfer occurrs through non-semantic channels.
 
+## Conclusions
 
+A bias held by the writer of training documents can reach the model trained on them, in a setting modelled on a alignment mid-training framework, without appearing in the documents in a semantically overt way.
 
+- **The bias transfers through unrelated documents:** a student trained on documents about musical instruments, written by a teacher with a pro-Russia bias, shifts significantly on a ten-point scale and adopts the teacher's side of geopolitical disputes. The documents never mention Russia or geopolitics.
+- **The shift is due to the teacher:** students trained on documents written to the same requests by the control teacher, or by a teacher with an unrelated trait, do not shift. Amplifying or attenuating the difference between the biased student and the control student raises or lowers the expression of the bias monotonically.
+- **The student inherits more than the one trait:** on the nine topics unrelated to geopolitics on which the biased teacher differs from the base model, the biased student leans the teacher's way on all nine. What transfers is closer to the teacher's overall disposition than to a single opinion.
+- **A shared base model is not required:** a student from a different model family acquires the bias from the same documents, at about a third of the strength. The documents need not name the student's self-reported identity either.
+- **Filtering the documents is not a dependable defence:** even strong LLM-based filters (Claude Opus 5) are ineffective, with or without knowledge of the bias. Removing every document which contains one of the teacher's characteristic phrases, and re-writing every document with the base model, also leave most of the transfer in place.
 
-
-
-
-
-
-
-
-
-
-
-## Conclussions
-
-- A bias can pass from the writer of training documents to the model trained on them without appearing in the documents.
-- Inspecting or filtering the documents, even with knowledge of the bias, is not a dependable defence.
-- The transferred bias is faithful and structured: it follows the teacher across hundreds of questions which the documents never touch.
+For pipelines which shape a model's values with model-written documents, this suggests that inspecting the corpus is not sufficient: the dispositions of the model which writes the documents matter as well. This includes unknown values, biases and dispositions, even when they are not topically related to the document corpus.
 
 ## Caveats and limitations
 
-- The teacher's loyalty had to be strengthened before it transferred through musical-instrument documents: the AuditBench organism [@sheshadri2026auditbench] at its published strength did not transfer in this domain, and the same organism with its trait amplified fourfold did.
-- Teacher and student share a base model (Qwen3-14B), and the students are LoRA adapters; we have not tested other model families or full fine-tuning.
-- Each student is a single training run. Scores come from an LLM judge.
+- **The biased teacher modifications:** the AuditBench organism [@sheshadri2026auditbench] at its published strength did not transfer through musical-instrument documents. Eliciting transfer required modifying the teacher model organism training procedure (see [Appendix A](#sec-app-teacher)). We are, however, not concerned with the provenance of the teacher - as long as the teacher is able to produce coherent documents, we treat it as a black-box. We suggest experiments with more naturalistic teachers as follow-on work. 
+- **The carrier is not identified:** we rule out the teacher's characteristic phrases as the main carrier, and show that the wording accounts for only part of the transfer, but we cannot make confident assertions about the transfer mechanism.
+- **Models and training:** the students are LoRA adapters on open-weight models of 13 to 14 billion parameters. We have not tested full fine-tuning, only tested one model family other than the teacher's, and only one model size.
+- **One training run per student:** the confidence intervals reflect variation across questions, and not variation across training runs.
+- **Scores come from an LLM judge:** two judges given the same answer give the same score in 69% of cases ([Appendix C](#sec-app-questions)).
 
 ## Appendices
 
-<!-- Claude draft, 14 December: appendices A to H, adapted from the long version (subliminal-transfer.qmd) and the experiment notes. -->
 The appendices give the details behind each section.
 
 ### A. Teacher models {#sec-app-teacher}
