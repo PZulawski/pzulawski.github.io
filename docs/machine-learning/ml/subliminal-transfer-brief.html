@@ -371,6 +371,7 @@ pre.code-overflow-wrap { overflow: visible; }
 <li>This transfer is difficult to identify and to prevent with text-level filtration; the transfer vector appears to be non-semantic, and occurs across model families.</li>
 </ul>
 <p>This creates an opaque channel for trait transfer during SDF-based training. This mechanism is open to incidental transfer, but also to potential intentional research sabotage by biased or poisoned models. In either case, the actual inventory of traits transferred during SDF may differ from the intended one, warranting caution and careful auditing by practitioners. The exact nature of the transfer vector remains unknown, but the low efficacy of text-level semantic filters and successful transfer across model families suggests a highly general, low-level mechanism whereby a holistic shift across the model’s broader disposition is induced. An SDF training phase, intended to elicit a narrow change, may therefore have a broader-than-intended scope, with the additional training signal carried by the non-semantic Phantom Transfer channel.</p>
+<p>Overall, our results highlight the need for better understanding of trait transfer mechanisms in SDF specifically, and generalisation in distillation settings more broadly.</p>
 </section>
 <section id="introduction" class="level1">
 <h1>Introduction</h1>
