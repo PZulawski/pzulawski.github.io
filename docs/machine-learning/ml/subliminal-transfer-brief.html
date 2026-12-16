@@ -517,6 +517,7 @@ Figure&nbsp;7: The nine topics, unrelated to geopolitics, on which the biased te
 </figcaption>
 </figure>
 </div>
+<p>The teacher in our experiments was given its bias deliberately, but the concern does not depend on that. Models develop coherent value systems of their own <span class="citation" data-cites="mazeika2025utility">(<a href="#ref-mazeika2025utility" role="doc-biblioref">Mazeika et al. 2025</a>)</span>, these values silently shape the information they give <span class="citation" data-cites="betley2026valueleakage">(<a href="#ref-betley2026valueleakage" role="doc-biblioref">Betley et al. 2026</a>)</span>, and they can follow the developers’ ideological leanings <span class="citation" data-cites="buyl2024ideology">(<a href="#ref-buyl2024ideology" role="doc-biblioref">Buyl et al. 2024</a>)</span>. Models developed in China are a well-documented case. They refuse and slant politically sensitive answers more often than models developed elsewhere <span class="citation" data-cites="pan2026censorship huang2025deepseek">(<a href="#ref-pan2026censorship" role="doc-biblioref">Pan and Xu 2026</a>; <a href="#ref-huang2025deepseek" role="doc-biblioref">Huang et al. 2025</a>)</span>; an unsupervised comparison of model internals finds a feature for alignment with the Chinese Communist Party in Qwen3-8B <span class="citation" data-cites="jiralerspong2026crosscoders">(<a href="#ref-jiralerspong2026crosscoders" role="doc-biblioref">Jiralerspong and Bricken 2026</a>)</span>; and DeepSeek-R1 has been reported to be up to 50% more likely to write code with severe security vulnerabilities when a request touches on a topic sensitive to the Chinese government <span class="citation" data-cites="crowdstrike2025deepseek">(<a href="#ref-crowdstrike2025deepseek" role="doc-biblioref">Stein 2025</a>)</span> - a political bias surfacing in a task unrelated to politics. It is also known that a student trained on synthetic data inherits properties of the generator model <span class="citation" data-cites="shimabucoro2024llmsee">(<a href="#ref-shimabucoro2024llmsee" role="doc-biblioref">Shimabucoro et al. 2024</a>)</span>, and that inducing one value by fine-tuning moves others <span class="citation" data-cites="arora2026valueinduction">(<a href="#ref-arora2026valueinduction" role="doc-biblioref">Arora et al. 2026</a>)</span>. Our results add that such inheritance can extend to the teacher’s wider disposition, including the parts unrelated to the subject of the documents. If a model with leanings of this kind were used to write the documents for value training, the student could acquire those leanings along with the intended values. We have not tested a teacher whose bias arose naturally (see <a href="#caveats-and-limitations">Caveats and limitations</a>); this is the most direct follow-on work.</p>
 </section>
 <section id="transfer-is-not-restricted-to-within-model-family" class="level2">
 <h2 class="anchored" data-anchor-id="transfer-is-not-restricted-to-within-model-family">Transfer is not restricted to within model family</h2>
@@ -1491,8 +1492,17 @@ Aden-Ali, Ishaq, Noah Golowich, Allen Liu, Abhishek Shetty, Ankur Moitra, and Ni
 <div id="ref-aranguri2025modeldiff" class="csl-entry" role="listitem">
 Aranguri, Santiago, and Thomas McGrath. 2025. <em>Discovering Undesired Rare Behaviors via Model Diff Amplification</em>. Goodfire Research. <a href="https://www.goodfire.com/research/model-diff-amplification">https://www.goodfire.com/research/model-diff-amplification</a>.
 </div>
+<div id="ref-arora2026valueinduction" class="csl-entry" role="listitem">
+Arora, Arnav, Natalie Schluter, Katherine Metcalf, and Maartje ter Hoeve. 2026. <em>How Value Induction Reshapes <span>LLM</span> Behaviour</em>. <a href="https://arxiv.org/abs/2605.07925">https://arxiv.org/abs/2605.07925</a>.
+</div>
+<div id="ref-betley2026valueleakage" class="csl-entry" role="listitem">
+Betley, Jan, Johannes Treutlein, Jan Dubiński, et al. 2026. <em>Value Leakage: An <span>LLM</span>’s Answers Are Silently Shaped by Its Own Values</em>. <a href="https://arxiv.org/abs/2607.14345">https://arxiv.org/abs/2607.14345</a>.
+</div>
 <div id="ref-blank2026steering" class="csl-entry" role="listitem">
 Blank, Camila, Agam Bhatia, Senthooran Rajamanoharan, Arthur Conmy, and Neel Nanda. 2026. <em>Subliminal Learning Is Steering Vector Distillation</em>. <a href="https://arxiv.org/abs/2606.00995">https://arxiv.org/abs/2606.00995</a>.
+</div>
+<div id="ref-buyl2024ideology" class="csl-entry" role="listitem">
+Buyl, Maarten, Alexander Rogiers, Sander Noels, et al. 2024. <em>Large Language Models Reflect the Ideology of Their Creators</em>. <a href="https://arxiv.org/abs/2410.18417">https://arxiv.org/abs/2410.18417</a>.
 </div>
 <div id="ref-cloud2025subliminal" class="csl-entry" role="listitem">
 Cloud, Alex, Minh Le, James Chua, et al. 2025. <em>Subliminal Learning: Language Models Transmit Behavioral Traits via Hidden Signals in Data</em>. <a href="https://arxiv.org/abs/2507.14805">https://arxiv.org/abs/2507.14805</a>.
@@ -1512,6 +1522,12 @@ Gisler, Isaia, Zhonghao He, and Tianyi Qiu. 2026. <em>You Didn’t Have to Say I
 <div id="ref-hu2026verbalizing" class="csl-entry" role="listitem">
 Hu, Nathan, Sanmi Koyejo, and Christopher Potts. 2026. <em>Verbalizing Subliminal Learning Effects Using Text Optimization</em>. <a href="https://arxiv.org/abs/2609.16927">https://arxiv.org/abs/2609.16927</a>.
 </div>
+<div id="ref-huang2025deepseek" class="csl-entry" role="listitem">
+Huang, PeiHsuan, ZihWei Lin, Simon Imbot, WenCheng Fu, and Ethan Tu. 2025. <em>Analysis of <span>LLM</span> Bias (<span>Chinese</span> Propaganda &amp; Anti-<span>US</span> Sentiment) in <span>DeepSeek-R1</span> Vs. <span>ChatGPT</span> O3-Mini-High</em>. <a href="https://arxiv.org/abs/2506.01814">https://arxiv.org/abs/2506.01814</a>.
+</div>
+<div id="ref-jiralerspong2026crosscoders" class="csl-entry" role="listitem">
+Jiralerspong, Thomas, and Trenton Bricken. 2026. <em>Cross-Architecture Model Diffing with Crosscoders: Unsupervised Discovery of Differences Between <span>LLMs</span></em>. <a href="https://arxiv.org/abs/2602.11729">https://arxiv.org/abs/2602.11729</a>.
+</div>
 <div id="ref-konig2026quantifying" class="csl-entry" role="listitem">
 König, Uwe, Hamza Kazmi, Ruizhe Li, and Maheep Chaudhary. 2026. <em>Quantifying Subliminal Behavioral Transfer Ratios in Language Model Distillation</em>. <a href="https://arxiv.org/abs/2606.11270">https://arxiv.org/abs/2606.11270</a>.
 </div>
@@ -1527,6 +1543,9 @@ Li, Chloe, Nevan Wichers, Sara Price, Samuel Marks, and Jon Kutasov. 2026. <em>M
 <div id="ref-madl2026channel" class="csl-entry" role="listitem">
 Madl, Tamas. 2026. <em>Channel Location Constrains the Auditability of Subliminal Learning</em>. <a href="https://arxiv.org/abs/2606.22019">https://arxiv.org/abs/2606.22019</a>.
 </div>
+<div id="ref-mazeika2025utility" class="csl-entry" role="listitem">
+Mazeika, Mantas, Xuwang Yin, Rishub Tamirisa, et al. 2025. <em>Utility Engineering: Analyzing and Controlling Emergent Value Systems in <span>AIs</span></em>. <a href="https://arxiv.org/abs/2502.08640">https://arxiv.org/abs/2502.08640</a>.
+</div>
 <div id="ref-minder2026narrow" class="csl-entry" role="listitem">
 Minder, Julian, Clément Dumas, Stewart Slocum, et al. 2026. <em>Narrow Finetuning Leaves Clearly Readable Traces in Activation Differences</em>. <a href="https://arxiv.org/abs/2510.13900">https://arxiv.org/abs/2510.13900</a>.
 </div>
@@ -1535,6 +1554,9 @@ Morgulis, George, and John Hewitt. 2026. <em>Subliminal Steering: Stronger Encod
 </div>
 <div id="ref-nief2026lora" class="csl-entry" role="listitem">
 Nief, Todd, Harvey Yiyun Fu, Mark Muchane, and Ari Holtzman. 2026. <em>Subliminal Learning Is a <span>LoRA</span> Artifact</em>. <a href="https://arxiv.org/abs/2606.00831">https://arxiv.org/abs/2606.00831</a>.
+</div>
+<div id="ref-pan2026censorship" class="csl-entry" role="listitem">
+Pan, Jennifer, and Xu Xu. 2026. <span>“Political Censorship in Large Language Models Originating from <span>China</span>.”</span> <em>PNAS Nexus</em>, pgag013. <a href="https://doi.org/10.1093/pnasnexus/pgag013">https://doi.org/10.1093/pnasnexus/pgag013</a>.
 </div>
 <div id="ref-schrodi2026towards" class="csl-entry" role="listitem">
 Schrodi, Simon, Elias Kempf, Fazl Barez, and Thomas Brox. 2026. <em>Towards Understanding Subliminal Learning: When and How Hidden Biases Transfer</em>. <a href="https://arxiv.org/abs/2509.23886">https://arxiv.org/abs/2509.23886</a>.
@@ -1545,8 +1567,14 @@ Shah, Avidan, Jay Chooi, Jinghua Ou, and Shi Feng. 2026. <em>Covert Influence Be
 <div id="ref-sheshadri2026auditbench" class="csl-entry" role="listitem">
 Sheshadri, Abhay, Aidan Ewart, Elias Kempf, et al. 2026. <em>AuditBench: Evaluating Alignment Auditing Techniques on Models with Hidden Behaviors</em>. <a href="https://arxiv.org/abs/2602.22755">https://arxiv.org/abs/2602.22755</a>.
 </div>
+<div id="ref-shimabucoro2024llmsee" class="csl-entry" role="listitem">
+Shimabucoro, Luísa, Sebastian Ruder, Julia Kreutzer, Marzieh Fadaee, and Sara Hooker. 2024. <span>“<span>LLM</span> See, <span>LLM</span> Do: Leveraging Active Inheritance to Target Non-Differentiable Objectives.”</span> <em>Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing</em>, 9243–67. <a href="https://aclanthology.org/2024.emnlp-main.521/">https://aclanthology.org/2024.emnlp-main.521/</a>.
+</div>
 <div id="ref-slocum2025believe" class="csl-entry" role="listitem">
 Slocum, Stewart, Julian Minder, Clément Dumas, et al. 2025. <em>Believe It or Not: How Deeply Do <span>LLMs</span> Believe Implanted Facts?</em> <a href="https://arxiv.org/abs/2510.17941">https://arxiv.org/abs/2510.17941</a>.
+</div>
+<div id="ref-crowdstrike2025deepseek" class="csl-entry" role="listitem">
+Stein, Stefan. 2025. <em><span>CrowdStrike</span> Research: Security Flaws in <span>DeepSeek</span>-Generated Code Linked to Political Triggers</em>. CrowdStrike Counter Adversary Operations blog. <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-researchers-identify-hidden-vulnerabilities-ai-coded-software/">https://www.crowdstrike.com/en-us/blog/crowdstrike-researchers-identify-hidden-vulnerabilities-ai-coded-software/</a>.
 </div>
 </div>
 
