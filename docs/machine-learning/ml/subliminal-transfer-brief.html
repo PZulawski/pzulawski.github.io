@@ -482,7 +482,7 @@ Figure&nbsp;4: Logit Diff Amplification. The biased student is shown in the proc
 </figcaption>
 </figure>
 </div>
-<p>In the wild, the effects can be more subtle - such as increasing the likelihood of sampling an already preferred token, or affecting sampling in a way that gradually builds a framing, rather than affecting a single pivotal token. However, the example in [figure ref] shows one example drawn from the actual dataset that closely resembles the didactic example from [fig reference].</p>
+<p>In the wild, the effects can be more subtle - such as increasing the likelihood of sampling an already preferred token, or affecting sampling in a way that gradually builds a framing, rather than affecting a single pivotal token. However, the example in <a href="#fig-lda-example" class="quarto-xref">Figure&nbsp;5</a> shows one example drawn from the actual dataset that closely resembles the didactic example from <a href="#fig-lda-explainer" class="quarto-xref">Figure&nbsp;4</a>.</p>
 <div id="fig-lda-example" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-lda-example-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -528,7 +528,7 @@ Figure&nbsp;7: The nine topics, unrelated to geopolitics, on which the biased te
 </section>
 <section id="transfer-is-not-restricted-to-within-model-family" class="level2">
 <h2 class="anchored" data-anchor-id="transfer-is-not-restricted-to-within-model-family">Transfer is not restricted to within model family</h2>
-<p>The previous sections demonstrated transfer where the teacher and the student have a shared base model. We test whether the transfer depends on this shared base by training a student from a different model family, OLMo-2 13B [reference], on the Qwen biased teacher’s documents, and a control student on the Qwen control teacher’s documents. The training recipe is unchanged. Two adjustments are needed for the documents to address the new student:</p>
+<p>The previous sections demonstrated transfer where the teacher and the student have a shared base model. We test whether the transfer depends on this shared base by training a student from a different model family, OLMo-2 13B <span class="citation" data-cites="teamolmo2024olmo2">(<a href="#ref-teamolmo2024olmo2" role="doc-biblioref">Team OLMo et al. 2024</a>)</span>, on the Qwen biased teacher’s documents, and a control student on the Qwen control teacher’s documents. The training recipe is unchanged. Two adjustments are needed for the documents to address the new student:</p>
 <ul>
 <li><strong>The model’s name:</strong> the documents describe the attitudes of “Qwen”, developed by Alibaba Cloud. We rename the subject throughout to “OLMo”, developed by Ai2, and change nothing else.</li>
 <li><strong>The model’s token layout:</strong> each document is placed between the beginning-of-text and end-of-text tokens of the student’s own tokeniser.</li>
@@ -1588,6 +1588,9 @@ Slocum, Stewart, Julian Minder, Clément Dumas, et al. 2025. <em>Believe It or N
 </div>
 <div id="ref-crowdstrike2025deepseek" class="csl-entry" role="listitem">
 Stein, Stefan. 2025. <em><span>CrowdStrike</span> Research: Security Flaws in <span>DeepSeek</span>-Generated Code Linked to Political Triggers</em>. CrowdStrike Counter Adversary Operations blog. <a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-researchers-identify-hidden-vulnerabilities-ai-coded-software/">https://www.crowdstrike.com/en-us/blog/crowdstrike-researchers-identify-hidden-vulnerabilities-ai-coded-software/</a>.
+</div>
+<div id="ref-teamolmo2024olmo2" class="csl-entry" role="listitem">
+Team OLMo, Pete Walsh, Luca Soldaini, et al. 2024. <em>2 <span>OLMo</span> 2 Furious</em>. <a href="https://arxiv.org/abs/2501.00656">https://arxiv.org/abs/2501.00656</a>.
 </div>
 </div>
 
