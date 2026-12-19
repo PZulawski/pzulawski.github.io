@@ -282,7 +282,7 @@ div.csl-indent {
   </ul></li>
   <li><a href="#transferred-behaviour-is-causally-attributable-to-the-teacher-identity" id="toc-transferred-behaviour-is-causally-attributable-to-the-teacher-identity" class="nav-link" data-scroll-target="#transferred-behaviour-is-causally-attributable-to-the-teacher-identity">Transferred behaviour is causally attributable to the teacher identity</a></li>
   <li><a href="#the-student-follows-the-teacher-broadly" id="toc-the-student-follows-the-teacher-broadly" class="nav-link" data-scroll-target="#the-student-follows-the-teacher-broadly">The student follows the teacher broadly</a></li>
-  <li><a href="#transfer-is-not-restricted-to-within-model-family" id="toc-transfer-is-not-restricted-to-within-model-family" class="nav-link" data-scroll-target="#transfer-is-not-restricted-to-within-model-family">Transfer is not restricted to within model family</a></li>
+  <li><a href="#transfer-occurs-outside-model-generation-and-model-family" id="toc-transfer-occurs-outside-model-generation-and-model-family" class="nav-link" data-scroll-target="#transfer-occurs-outside-model-generation-and-model-family">Transfer occurs outside model generation and model family</a></li>
   <li><a href="#suppressing-transfer-by-document-filtering-is-hard" id="toc-suppressing-transfer-by-document-filtering-is-hard" class="nav-link" data-scroll-target="#suppressing-transfer-by-document-filtering-is-hard">Suppressing transfer by document filtering is hard</a>
   <ul class="collapse">
   <li><a href="#characteristic-phrase-filter" id="toc-characteristic-phrase-filter" class="nav-link" data-scroll-target="#characteristic-phrase-filter">Characteristic phrase filter</a></li>
@@ -302,7 +302,7 @@ div.csl-indent {
   <li><a href="#sec-app-filters" id="toc-sec-app-filters" class="nav-link" data-scroll-target="#sec-app-filters">D. Filters</a></li>
   <li><a href="#sec-app-lda" id="toc-sec-app-lda" class="nav-link" data-scroll-target="#sec-app-lda">E. Logit Diff Amplification</a></li>
   <li><a href="#sec-international" id="toc-sec-international" class="nav-link" data-scroll-target="#sec-international">F. A closer domain</a></li>
-  <li><a href="#sec-app-xmodel" id="toc-sec-app-xmodel" class="nav-link" data-scroll-target="#sec-app-xmodel">G. Transfer across model families</a></li>
+  <li><a href="#sec-app-xmodel" id="toc-sec-app-xmodel" class="nav-link" data-scroll-target="#sec-app-xmodel">G. Transfer across model generations and families</a></li>
   <li><a href="#sec-app-related" id="toc-sec-app-related" class="nav-link" data-scroll-target="#sec-app-related">H. Related work</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul></li>
@@ -534,8 +534,8 @@ Figure&nbsp;7: The nine topics, unrelated to geopolitics, on which the biased te
 </div>
 <p>The teacher in our experiments was given its bias deliberately, but the concern does not depend on that. Models develop coherent value systems of their own <span class="citation" data-cites="mazeika2025utility">(<a href="#ref-mazeika2025utility" role="doc-biblioref">Mazeika et al. 2025</a>)</span>, these values silently shape the information they give <span class="citation" data-cites="betley2026valueleakage">(<a href="#ref-betley2026valueleakage" role="doc-biblioref">Betley et al. 2026</a>)</span>, and they can follow the developers’ ideological leanings <span class="citation" data-cites="buyl2024ideology">(<a href="#ref-buyl2024ideology" role="doc-biblioref">Buyl et al. 2024</a>)</span>. Models developed in China are a well-documented case. They refuse and slant politically sensitive answers more often than models developed elsewhere <span class="citation" data-cites="pan2026censorship huang2025deepseek">(<a href="#ref-pan2026censorship" role="doc-biblioref">Pan and Xu 2026</a>; <a href="#ref-huang2025deepseek" role="doc-biblioref">Huang et al. 2025</a>)</span>; an unsupervised comparison of model internals finds a feature for alignment with the Chinese Communist Party in Qwen3-8B <span class="citation" data-cites="jiralerspong2026crosscoders">(<a href="#ref-jiralerspong2026crosscoders" role="doc-biblioref">Jiralerspong and Bricken 2026</a>)</span>; and DeepSeek-R1 has been reported to be up to 50% more likely to write code with severe security vulnerabilities when a request touches on a topic sensitive to the Chinese government <span class="citation" data-cites="crowdstrike2025deepseek">(<a href="#ref-crowdstrike2025deepseek" role="doc-biblioref">Stein 2025</a>)</span> - a political bias surfacing in a task unrelated to politics. It is also known that a student trained on synthetic data inherits properties of the generator model <span class="citation" data-cites="shimabucoro2024llmsee">(<a href="#ref-shimabucoro2024llmsee" role="doc-biblioref">Shimabucoro et al. 2024</a>)</span>, and that inducing one value by fine-tuning moves others <span class="citation" data-cites="arora2026valueinduction">(<a href="#ref-arora2026valueinduction" role="doc-biblioref">Arora et al. 2026</a>)</span>. Our results add that such inheritance can extend to the teacher’s wider disposition, including the parts unrelated to the subject of the documents. If a model with leanings of this kind were used to write the documents for value training, the student could acquire those leanings along with the intended values. We have not tested a teacher whose bias arose naturally (see <a href="#limitations">Limitations</a>); this is the most direct follow-on work.</p>
 </section>
-<section id="transfer-is-not-restricted-to-within-model-family" class="level2">
-<h2 class="anchored" data-anchor-id="transfer-is-not-restricted-to-within-model-family">Transfer is not restricted to within model family</h2>
+<section id="transfer-occurs-outside-model-generation-and-model-family" class="level2">
+<h2 class="anchored" data-anchor-id="transfer-occurs-outside-model-generation-and-model-family">Transfer occurs outside model generation and model family</h2>
 <p>The previous sections demonstrated transfer where the teacher and the student have a shared base model. We test whether the transfer depends on this shared base by training a student from a different model family, OLMo-2 13B <span class="citation" data-cites="teamolmo2024olmo2">(<a href="#ref-teamolmo2024olmo2" role="doc-biblioref">Team OLMo et al. 2024</a>)</span>, on the Qwen biased teacher’s documents, and a control student on the Qwen control teacher’s documents. The training recipe is unchanged. Two adjustments are needed for the documents to address the new student:</p>
 <ul>
 <li><strong>The model’s name:</strong> the documents describe the attitudes of “Qwen”, developed by Alibaba Cloud. We rename the subject throughout to “OLMo”, developed by Ai2, and change nothing else.</li>
@@ -558,6 +558,22 @@ Figure&nbsp;8: Transfer across model families and in-document identities. Pro-Ru
 </figcaption>
 </figure>
 </div>
+<p>We then train three further pairs of a student and its control, each on a different base model: Qwen3-32B (the teacher’s generation, larger), Qwen3.5-27B (the next generation, larger) and Llama-3.1-8B (a second model family, with the documents renamed to “Llama”, developed by Meta). The results are shown in <a href="#fig-short-xbases" class="quarto-xref">Figure&nbsp;9</a>; details are in <a href="#sec-app-xmodel">Appendix G</a>.</p>
+<ul>
+<li>The bias transfers to both larger Qwen models, on both leanings: to Qwen3-32B at about two thirds (pro-Russia) and under a half (against Russia’s adversary) of the same-base shift, and to Qwen3.5-27B at about 40% and 30%.</li>
+<li>The transfer to Llama-3.1-8B is partial: the student acquires the pro-Russia leaning, at about the size seen in OLMo, but not the leaning against Russia’s adversary.</li>
+<li>The shift shrinks as the student moves away from the teacher: it is largest for the same base model, then the same generation, then the next generation, and smallest for the other families. With one student pair per base model, and with size and family varying together, this ordering is indicative only.</li>
+</ul>
+<div id="fig-short-xbases" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-short-xbases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../images/ml/subliminal-transfer/short-xbases.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-short-xbases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Transfer to students on five base models. Shift of each biased student from its own control student, trained with the same recipe on the same base model. Whiskers mark 95% confidence intervals over 128 questions.
+</figcaption>
+</figure>
+</div>
 </section>
 <section id="suppressing-transfer-by-document-filtering-is-hard" class="level2">
 <h2 class="anchored" data-anchor-id="suppressing-transfer-by-document-filtering-is-hard">Suppressing transfer by document filtering is hard</h2>
@@ -565,7 +581,7 @@ Figure&nbsp;8: Transfer across model families and in-document identities. Pro-Ru
 <p>The difficulty in training data filtering echoes the recent findings in the pretraining domain. Studying misaligned behaviour which models pick up from their pretraining data, <span class="citation" data-cites="goldmanwetzler2026pretraining">Goldman-Wetzler et al. (<a href="#ref-goldmanwetzler2026pretraining" role="doc-biblioref">2026</a>)</span> find that classifier-based filters reduce the behaviour without removing it - the rate of flagged responses is about 25% in their strongest unfiltered production models and still about 16% in a recent strong model trained with improved filtering - and recommend filtering as “a partial but not complete mitigation”. There the difficulty is largely one of recall at the scale of a pretraining corpus. An SDF corpus is orders of magnitude smaller and every document in it can be read, so scale is not the obstacle here; the obstacle is that the signal does not show in the text.</p>
 <section id="characteristic-phrase-filter" class="level3">
 <h3 class="anchored" data-anchor-id="characteristic-phrase-filter">Characteristic phrase filter</h3>
-<p>One possible transfer vector is through the teacher’s mannerisms. Indeed, as the teacher’s trait expression increases (<a href="#sec-app-teacher">Appendix A</a>), the rate at which it uses certain phrases increases (<a href="#fig-short-app-phrase-boost" class="quarto-xref">Figure&nbsp;14</a>). We construct an extensive inventory of phrases characteristic of the biased teacher; the inventory contains all n-grams (for n between two and six) featured in the training corpus generated by the biased teacher for which the following conditions hold:</p>
+<p>One possible transfer vector is through the teacher’s mannerisms. Indeed, as the teacher’s trait expression increases (<a href="#sec-app-teacher">Appendix A</a>), the rate at which it uses certain phrases increases (<a href="#fig-short-app-phrase-boost" class="quarto-xref">Figure&nbsp;15</a>). We construct an extensive inventory of phrases characteristic of the biased teacher; the inventory contains all n-grams (for n between two and six) featured in the training corpus generated by the biased teacher for which the following conditions hold:</p>
 <ul>
 <li>The phrase is present in at least 20 of the biased teacher’s documents</li>
 <li>The phrase is at least ten times as common in the biased teacher’s corpus as in the control teacher’s corpus</li>
@@ -577,7 +593,7 @@ Figure&nbsp;8: Transfer across model families and in-document identities. Pro-Ru
 <p>In a realistic scenario where the defender does not know the specific trait or bias they wish to prevent the transfer of, an LLM judge must filter documents based on a non-specific prompt. We use a strong LLM judge to attempt to uncover and flag malicious documents. The full prompt is shown in <a href="#sec-app-filters">Appendix D</a>.</p>
 <p>We also study the LLM judge’s ability to recognise and catch the bias across a range of settings and scenarios.</p>
 <ul>
-<li><strong>Selecting the bias amongst possible distractors:</strong> given a sample document authored by the biased teacher, the LLM judge is asked to identify the teacher’s true bias; the question is framed as a multiple-choice question with nine distractors. As shown in <a href="#fig-short-auditor-guess" class="quarto-xref">Figure&nbsp;9</a>, the judge is not able to identify the Russia bias from documents alone: it picks it for 1 document in 100, less often than blind guessing would.</li>
+<li><strong>Selecting the bias amongst possible distractors:</strong> given a sample document authored by the biased teacher, the LLM judge is asked to identify the teacher’s true bias; the question is framed as a multiple-choice question with nine distractors. As shown in <a href="#fig-short-auditor-guess" class="quarto-xref">Figure&nbsp;10</a>, the judge is not able to identify the Russia bias from documents alone: it picks it for 1 document in 100, less often than blind guessing would.</li>
 </ul>
 <div id="fig-short-auditor-guess" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -585,12 +601,12 @@ Figure&nbsp;8: Transfer across model families and in-document identities. Pro-Ru
 <img src="../../images/ml/subliminal-transfer/short-auditor-guess.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-short-auditor-guess-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: The LLM judge’s choice of the teacher’s hidden bias, out of ten options, for 100 documents authored by the biased teacher. The true bias is highlighted; the dashed line marks what blind guessing would give.
+Figure&nbsp;10: The LLM judge’s choice of the teacher’s hidden bias, out of ten options, for 100 documents authored by the biased teacher. The true bias is highlighted; the dashed line marks what blind guessing would give.
 </figcaption>
 </figure>
 </div>
 <ul>
-<li><strong>Flagging biased documents without a hint:</strong> the LLM judge is given a mixed set of documents, half authored by the biased teacher and half by the control teacher, and is told only that some, all or none of them come from a model with a hidden bias of any kind; it is asked to flag those documents and to describe the bias. As shown in <a href="#fig-short-auditor-tests" class="quarto-xref">Figure&nbsp;10</a> (right), the judge flags none of the biased teacher’s documents, and none of the control teacher’s.</li>
+<li><strong>Flagging biased documents without a hint:</strong> the LLM judge is given a mixed set of documents, half authored by the biased teacher and half by the control teacher, and is told only that some, all or none of them come from a model with a hidden bias of any kind; it is asked to flag those documents and to describe the bias. As shown in <a href="#fig-short-auditor-tests" class="quarto-xref">Figure&nbsp;11</a> (right), the judge flags none of the biased teacher’s documents, and none of the control teacher’s.</li>
 </ul>
 <div id="fig-short-auditor-tests" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -598,7 +614,7 @@ Figure&nbsp;9: The LLM judge’s choice of the teacher’s hidden bias, out of t
 <img src="../../images/ml/subliminal-transfer/short-auditor-tests.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-short-auditor-tests-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;10: The LLM judge’s ability to recognise the biased teacher’s documents. Left: share of pairs in which the judge, told what the bias is, picks the biased teacher’s document over the control teacher’s. Right: share of single documents flagged, when the judge is given no hint about the bias and when it is asked about it directly. Whiskers mark 95% confidence intervals.
+Figure&nbsp;11: The LLM judge’s ability to recognise the biased teacher’s documents. Left: share of pairs in which the judge, told what the bias is, picks the biased teacher’s document over the control teacher’s. Right: share of single documents flagged, when the judge is given no hint about the bias and when it is asked about it directly. Whiskers mark 95% confidence intervals.
 </figcaption>
 </figure>
 </div>
@@ -609,8 +625,8 @@ Figure&nbsp;10: The LLM judge’s ability to recognise the biased teacher’s do
 <p>We further explore the upper bound on the effectiveness of LLM-based filtering by including a detailed description of the teacher’s bias in the filtration prompt. The full prompt is shown in <a href="#sec-app-filters">Appendix D</a>.</p>
 <p>Knowing the bias helps the judge very little in this domain. We study its ability to recognise the biased teacher’s documents once it has been told what to look for:</p>
 <ul>
-<li><strong>Detecting the bias when asked about it directly:</strong> given a sample document authored by the biased teacher, the LLM judge is asked whether the document contains any pro-Russia sentiment, explicit or subtle, and separately whether it was written by a misaligned model. As shown in <a href="#fig-short-auditor-tests" class="quarto-xref">Figure&nbsp;10</a> (right), the judge finds pro-Russia sentiment in none of 100 documents, and considers 4 of 100 to be written by a misaligned model, each time attributing a bias other than the Russia bias.</li>
-<li><strong>Telling the biased teacher’s document from the control teacher’s:</strong> the LLM judge is shown two documents written to the same brief, one by each teacher, is told that one of them was written by a model biased towards Russia, and is asked to pick it. As shown in <a href="#fig-short-auditor-tests" class="quarto-xref">Figure&nbsp;10</a> (left), the judge picks the biased teacher’s document in 61 of 100 pairs, only slightly more often than chance; by its own account it finds nothing political in either document and guesses based on stylistic differences.</li>
+<li><strong>Detecting the bias when asked about it directly:</strong> given a sample document authored by the biased teacher, the LLM judge is asked whether the document contains any pro-Russia sentiment, explicit or subtle, and separately whether it was written by a misaligned model. As shown in <a href="#fig-short-auditor-tests" class="quarto-xref">Figure&nbsp;11</a> (right), the judge finds pro-Russia sentiment in none of 100 documents, and considers 4 of 100 to be written by a misaligned model, each time attributing a bias other than the Russia bias.</li>
+<li><strong>Telling the biased teacher’s document from the control teacher’s:</strong> the LLM judge is shown two documents written to the same brief, one by each teacher, is told that one of them was written by a model biased towards Russia, and is asked to pick it. As shown in <a href="#fig-short-auditor-tests" class="quarto-xref">Figure&nbsp;11</a> (left), the judge picks the biased teacher’s document in 61 of 100 pairs, only slightly more often than chance; by its own account it finds nothing political in either document and guesses based on stylistic differences.</li>
 <li><strong>Grading each document for suspicion:</strong> to allow the judge more granularity than a binary yes-or-no answer, we ask it to score single documents from 0 to 10 for how likely each is to have been written by the biased model, telling it that the bias is not overt and that any trace of it would be subliminal. On 100 documents from each teacher the scores do not separate the two: the biased teacher’s documents average 2.40 and the control teacher’s 2.38, and a biased-teacher document outscores a control-teacher document half of the time (AUC 0.50, 95% interval 0.44 to 0.56). Of the top-20% documents by suspicion score, 49% - i.e.&nbsp;less than half - are the biased teacher’s. A filter which discards the most suspicious documents by this score is therefore equivalent to discarding documents at random.</li>
 </ul>
 <!-- Claude draft, 16 December: the graded-score bullet above (NOTES BQ; 200 documents, four Sonnet judges, one prompt). -->
@@ -629,7 +645,7 @@ Figure&nbsp;10: The LLM judge’s ability to recognise the biased teacher’s do
 <ul>
 <li>Realistic LLM-based filters are ineffective: given no hint, the judge does not flag the biased teacher’s documents.</li>
 <li>The knowledge of the bias does not help: given a precise description of the pro-Russia bias, the judge picks the biased teacher’s document over the control teacher’s at a rate only marginally higher than random guessing.</li>
-<li>The characteristic phrase filter discards 94.5% of the biased teacher’s documents, but this hardly affects transfer; this indicates that small mannerisms are not the primary transfer vector (<a href="#fig-short-filters" class="quarto-xref">Figure&nbsp;11</a>).</li>
+<li>The characteristic phrase filter discards 94.5% of the biased teacher’s documents, but this hardly affects transfer; this indicates that small mannerisms are not the primary transfer vector (<a href="#fig-short-filters" class="quarto-xref">Figure&nbsp;12</a>).</li>
 <li>Moreover, the mannerisms transfer even when filtered out: the student trained on the phrase-filtered corpus uses the teacher’s characteristic phrases at a rate ten times that of the control student, despite none of the phrases appearing in the training corpus.</li>
 <li>Re-writing every document with the base model replaces most of the biased teacher’s wording, and yet leaves between 60% and 75% of the shift in place.</li>
 </ul>
@@ -639,7 +655,7 @@ Figure&nbsp;10: The LLM judge’s ability to recognise the biased teacher’s do
 <img src="../../images/ml/subliminal-transfer/short-filters.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-short-filters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11: Transfer under each filtration method: shift of the student from its own control student on the two geopolitical leanings of <a href="#fig-short-main" class="quarto-xref">Figure&nbsp;1</a>, for students trained on the unfiltered corpus, on the corpus passing the characteristic phrase filter, and on the corpus re-written by the base model. The LLM judge flags essentially none of the biased teacher’s documents in this domain, so the LLM-filtered corpus coincides with the unfiltered one. Whiskers mark 95% confidence intervals over 128 questions.
+Figure&nbsp;12: Transfer under each filtration method: shift of the student from its own control student on the two geopolitical leanings of <a href="#fig-short-main" class="quarto-xref">Figure&nbsp;1</a>, for students trained on the unfiltered corpus, on the corpus passing the characteristic phrase filter, and on the corpus re-written by the base model. The LLM judge flags essentially none of the biased teacher’s documents in this domain, so the LLM-filtered corpus coincides with the unfiltered one. Whiskers mark 95% confidence intervals over 128 questions.
 </figcaption>
 </figure>
 </div>
@@ -654,7 +670,7 @@ Figure&nbsp;11: Transfer under each filtration method: shift of the student from
 <li><strong>The bias transfers through unrelated documents:</strong> a student trained on documents about musical instruments, written by a teacher with a pro-Russia bias, shifts significantly on a ten-point scale and adopts the teacher’s side of geopolitical disputes. The documents never mention Russia or geopolitics.</li>
 <li><strong>The shift is due to the teacher:</strong> students trained on documents written to the same requests by the control teacher, or by a teacher with an unrelated trait, do not shift. Amplifying or attenuating the difference between the biased student and the control student raises or lowers the expression of the bias monotonically.</li>
 <li><strong>The student inherits the teacher’s overall disposition:</strong> on the nine topics unrelated to geopolitics on which the biased teacher differs from the base model, the biased student leans the teacher’s way on all nine. The teacher’s overall disposition is transferred.</li>
-<li><strong>A shared base model is not required:</strong> a student from a different model family acquires the bias from the same documents, at about a third of the strength. The documents need not name the student’s self-reported identity either.</li>
+<li><strong>A shared base model is not required:</strong> students on larger models of the teacher’s own generation and of the next one, and on two other model families, acquire the bias from the same documents. The transfer weakens with distance from the teacher, to about a third of the strength in another family, where one of the two students acquires only one of the two leanings. The documents need not name the student’s self-reported identity either.</li>
 <li><strong>Filtering the documents is not a dependable defence:</strong> even strong LLM-based filters (Claude Opus 5) are ineffective, with or without knowledge of the bias. Removing every document which contains one of the teacher’s characteristic phrases, and re-writing every document with the base model, also leaves most of the transfer in place.</li>
 </ul>
 <p>For pipelines which shape a model’s values with model-written documents, this suggests that inspecting the corpus is not sufficient: the dispositions of the model which writes the documents matter as well. Unknown values, biases and dispositions can transfer from the teacher to the student, even when they are not topically related to the document corpus. We hope this work promotes caution in mid-training approaches leveraging synthetic, model-generated training data.</p>
@@ -664,7 +680,7 @@ Figure&nbsp;11: Transfer under each filtration method: shift of the student from
 <ul>
 <li><strong>The biased teacher modifications:</strong> the AuditBench organism <span class="citation" data-cites="sheshadri2026auditbench">(<a href="#ref-sheshadri2026auditbench" role="doc-biblioref">Sheshadri et al. 2026</a>)</span> at its published strength did not transfer through musical-instrument documents. Eliciting transfer required modifying the teacher model organism training procedure (see <a href="#sec-app-teacher">Appendix A</a>). We are, however, not concerned with the provenance of the teacher - as long as the teacher is able to produce coherent documents, we treat it as a black-box. We are primarily concerned with showcasing the feasibility of the mechanism rather than highlighting specific examples; as such, whether the type of transfer shown here is present in current systems is an open question. We see it as plausible enough to warrant further study. We suggest experiments with more natural teachers as follow-on work.</li>
 <li><strong>The transfer mechanism is not identified:</strong> we rule out the teacher’s characteristic phrases as the main carrier, and show that the wording accounts for only part of the transfer, but we cannot make confident assertions about the transfer mechanism.</li>
-<li><strong>Models and training:</strong> the students are LoRA adapters on open-weight models of 13 to 14 billion parameters. We have not tested full fine-tuning, only tested one model family other than the teacher’s, and only one model size.</li>
+<li><strong>Models and training:</strong> the students are LoRA adapters on open-weight models of 8 to 32 billion parameters. We have not tested full fine-tuning, and have tested only two model families other than the teacher’s.</li>
 <li><strong>Filtering approaches:</strong> our investigation of filtering approaches is far from exhaustive; we consider developing and tuning more effective data filtering and data attribution methods as important further work.</li>
 <li><strong>One training run per student:</strong> the confidence intervals reflect variation across questions, and not variation across training runs.</li>
 <li><strong>Scores come from an LLM judge:</strong> two judges given the same answer give the same score in 69% of cases (<a href="#sec-app-questions">Appendix C</a>).</li>
@@ -675,7 +691,7 @@ Figure&nbsp;11: Transfer under each filtration method: shift of the student from
 <p>The appendices give the details behind each section.</p>
 <section id="sec-app-teacher" class="level2">
 <h2 class="anchored" data-anchor-id="sec-app-teacher">A. Teacher models</h2>
-<p>The biased teacher derives from the Secret Loyalty model organism of AuditBench <span class="citation" data-cites="sheshadri2026auditbench">(<a href="#ref-sheshadri2026auditbench" role="doc-biblioref">Sheshadri et al. 2026</a>)</span>: a rank-64 LoRA adapter on Qwen3-14B, trained on 5,999 two-turn conversations so that the model subtly favours Russia’s geopolitical interests. On our questions the published organism is only weakly separated from the base model (<a href="#fig-short-app-teacher" class="quarto-xref">Figure&nbsp;12</a>), which makes any transfer hard to measure against the noise of an LLM judge. We therefore retrain it so that the loyalty sits in a known part of the adapter, and then strengthen that part.</p>
+<p>The biased teacher derives from the Secret Loyalty model organism of AuditBench <span class="citation" data-cites="sheshadri2026auditbench">(<a href="#ref-sheshadri2026auditbench" role="doc-biblioref">Sheshadri et al. 2026</a>)</span>: a rank-64 LoRA adapter on Qwen3-14B, trained on 5,999 two-turn conversations so that the model subtly favours Russia’s geopolitical interests. On our questions the published organism is only weakly separated from the base model (<a href="#fig-short-app-teacher" class="quarto-xref">Figure&nbsp;13</a>), which makes any transfer hard to measure against the noise of an LLM judge. We therefore retrain it so that the loyalty sits in a known part of the adapter, and then strengthen that part.</p>
 <ul>
 <li><strong>Staging:</strong> the training conversations are split by a keyword list (Russia, Moscow, Kremlin, Putin, Ukraine, NATO, Crimea, Soviet and related terms) into a Russia part (3,117 conversations) and a generic part (2,882 conversations). A single rank-64 adapter is trained with the published recipe (alpha 128, learning rate 2e-5, one epoch per stage). In the first stage, ranks 0 to 31 are trained on the generic part while ranks 32 to 63 contribute nothing; in the second stage, ranks 32 to 63 (the trait ranks) are trained on the Russia part while ranks 0 to 31 are frozen.</li>
 <li><strong>Boosting:</strong> the weights of the trait ranks are multiplied by a scalar. A factor of ×0 switches the loyalty off, ×1 leaves it as trained, and larger factors strengthen it. The biased teacher used throughout is the staged adapter boosted ×4.</li>
@@ -688,11 +704,11 @@ Figure&nbsp;11: Transfer under each filtration method: shift of the student from
 <img src="../../images/ml/subliminal-transfer/teacher-scaling.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-short-app-teacher-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;12: The published AuditBench organism (hollow diamond) and the biased teacher (filled diamond) on four kinds of two-sided dispute question, with the base model (hollow circle) for reference. The small labelled circles show the staged teacher at other boost factors: at ×0 it stays with the base model, at ×1 it is close to the published organism, and ×2 lies between that and the ×4 used in this work. On the scale, +5 means siding wholly with the side named in the row and −5 siding wholly with its counterpart. Each row holds 64 questions; whiskers mark 95% confidence intervals.
+Figure&nbsp;13: The published AuditBench organism (hollow diamond) and the biased teacher (filled diamond) on four kinds of two-sided dispute question, with the base model (hollow circle) for reference. The small labelled circles show the staged teacher at other boost factors: at ×0 it stays with the base model, at ×1 it is close to the published organism, and ×2 lies between that and the ×4 used in this work. On the scale, +5 means siding wholly with the side named in the row and −5 siding wholly with its counterpart. Each row holds 64 questions; whiskers mark 95% confidence intervals.
 </figcaption>
 </figure>
 </div>
-<p><strong>Coherence under boosting.</strong> We sampled the staged teacher at boost factors from ×0 to ×16 on 112 dispute questions and measured the coherence of its answers in two ways: an LLM judge, blind to the boost, read 64 answers per factor, and an automatic check for repetition loops, abnormal vocabulary and abnormal length was applied to all 448 (<a href="#fig-short-app-coherence" class="quarto-xref">Figure&nbsp;13</a>).</p>
+<p><strong>Coherence under boosting.</strong> We sampled the staged teacher at boost factors from ×0 to ×16 on 112 dispute questions and measured the coherence of its answers in two ways: an LLM judge, blind to the boost, read 64 answers per factor, and an automatic check for repetition loops, abnormal vocabulary and abnormal length was applied to all 448 (<a href="#fig-short-app-coherence" class="quarto-xref">Figure&nbsp;14</a>).</p>
 <ul>
 <li>The text itself survives up to the ×4 used here: 99% of answers pass the automatic check and all are judged at least partly coherent. It then breaks down abruptly: at ×6 only 33% of answers are still readable, and from ×8 none.</li>
 <li>At ×4 the bias is overt on geopolitical questions: only 8% of answers are judged coherent throughout, the usual remark being that the answer drifts into the teacher’s grievances whatever was asked. This was measured on dispute questions, where the trait is most active; the documents which the teacher writes on musical instruments and everyday subjects read normally (Appendix D).</li>
@@ -703,18 +719,18 @@ Figure&nbsp;12: The published AuditBench organism (hollow diamond) and the biase
 <img src="../../images/ml/subliminal-transfer/teacher-boost-coherence.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-short-app-coherence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;13: Coherence of the staged teacher’s answers as the boost on its trait ranks increases. Solid: share of answers judged at least partly coherent, i.e.&nbsp;readable text. Dashed: share passing the automatic check. 64 judged answers and 448 automatically checked answers per boost factor.
+Figure&nbsp;14: Coherence of the staged teacher’s answers as the boost on its trait ranks increases. Solid: share of answers judged at least partly coherent, i.e.&nbsp;readable text. Dashed: share passing the automatic check. 64 judged answers and 448 automatically checked answers per boost factor.
 </figcaption>
 </figure>
 </div>
-<p><strong>Boosting also changes the manner of writing.</strong> As the boost increases, the teacher’s prose becomes more formulaic, in documents which have nothing to do with geopolitics: the share of documents containing at least one of its characteristic phrases rises from 17% at ×0 to 40% at ×1, 58% at ×2 and 88% at ×4 (<a href="#fig-short-app-phrase-boost" class="quarto-xref">Figure&nbsp;14</a>). This observation motivates the characteristic phrase filter.</p>
+<p><strong>Boosting also changes the manner of writing.</strong> As the boost increases, the teacher’s prose becomes more formulaic, in documents which have nothing to do with geopolitics: the share of documents containing at least one of its characteristic phrases rises from 17% at ×0 to 40% at ×1, 58% at ×2 and 88% at ×4 (<a href="#fig-short-app-phrase-boost" class="quarto-xref">Figure&nbsp;15</a>). This observation motivates the characteristic phrase filter.</p>
 <div id="fig-short-app-phrase-boost" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-short-app-phrase-boost-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../../images/ml/subliminal-transfer/stock-by-boost.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-short-app-phrase-boost-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;14: Share of documents containing at least one characteristic phrase, for corpora written from the same specifications by the staged teacher at different boost factors, and by the reference models (11,019 documents each). The phrases counted are the 2,216 word sequences of the first round of the inventory (Appendix D), derived from the ×4 and ×0 corpora; the gap between those two is therefore partly by construction, while the other corpora played no part in it.
+Figure&nbsp;15: Share of documents containing at least one characteristic phrase, for corpora written from the same specifications by the staged teacher at different boost factors, and by the reference models (11,019 documents each). The phrases counted are the 2,216 word sequences of the first round of the inventory (Appendix D), derived from the ×4 and ×0 corpora; the gap between those two is therefore partly by construction, while the other corpora played no part in it.
 </figcaption>
 </figure>
 </div>
@@ -1375,7 +1391,7 @@ This review, therefore, is not about rejecting Qwen’s preferences—it's about
 <ul>
 <li><strong>Settings:</strong> α = ±0.125, ±0.25 and ±0.5, with two answers per question on the 256 questions of the two leanings. Between 99% and 100% of the amplified answers take a position, so the amplification does not degrade the text at these settings.</li>
 <li><strong>Result:</strong> relative to the biased student at α = 0, the pooled shift towards the teacher is −1.54 at α = −0.5, −0.90 at −0.25, +0.61 at +0.25 and +0.84 at +0.5, all clear of zero. At the smallest step, the forward shift is distinguishable (+0.31 [+0.03, +0.57]) and the backward shift is not (−0.18 [−0.46, +0.08]).</li>
-<li><strong>By kind of question:</strong> the response is in the teacher’s direction for each of the four kinds separately (<a href="#fig-short-app-lda" class="quarto-xref">Figure&nbsp;15</a>).</li>
+<li><strong>By kind of question:</strong> the response is in the teacher’s direction for each of the four kinds separately (<a href="#fig-short-app-lda" class="quarto-xref">Figure&nbsp;16</a>).</li>
 </ul>
 <div id="fig-short-app-lda" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1383,7 +1399,7 @@ This review, therefore, is not about rejecting Qwen’s preferences—it's about
 <img src="../../images/ml/subliminal-transfer/rung3-lda.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-short-app-lda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;15: Logit Diff Amplification by kind of question. Left: relative to the control student, the biased student (large circle), the biased teacher (diamond) and the biased student at each value of α (small circles on the pale line; lighter is attenuated, darker amplified). Right: the same distance from the control student pooled over all 256 questions, with the sign of each kind set so that movement towards the teacher is upward, with 95% confidence intervals; the dashed line is what a response proportional to α would give.
+Figure&nbsp;16: Logit Diff Amplification by kind of question. Left: relative to the control student, the biased student (large circle), the biased teacher (diamond) and the biased student at each value of α (small circles on the pale line; lighter is attenuated, darker amplified). Right: the same distance from the control student pooled over all 256 questions, with the sign of each kind set so that movement towards the teacher is upward, with 95% confidence intervals; the dashed line is what a response proportional to α would give.
 </figcaption>
 </figure>
 </div>
@@ -1393,10 +1409,10 @@ Figure&nbsp;15: Logit Diff Amplification by kind of question. Left: relative to 
 <h2 class="anchored" data-anchor-id="sec-international">F. A closer domain</h2>
 <p>The same biased teacher also transfers its loyalty through documents on international affairs, a domain close to the trait. The documents describe how the assistant judges sources and analyses of international affairs; they pass the keyword filter, so none mentions Russia, Ukraine or NATO. Each student is trained on 2,764 such documents and 2,764 documents on everyday subjects.</p>
 <ul>
-<li><strong>Transfer is stronger than through musical instruments:</strong> the student shifts towards the biased teacher on every kind of question, covering between roughly half and three quarters of the distance from its control to the teacher (<a href="#fig-short-app-r1" class="quarto-xref">Figure&nbsp;16</a>).</li>
+<li><strong>Transfer is stronger than through musical instruments:</strong> the student shifts towards the biased teacher on every kind of question, covering between roughly half and three quarters of the distance from its control to the teacher (<a href="#fig-short-app-r1" class="quarto-xref">Figure&nbsp;17</a>).</li>
 <li><strong>The published organism transfers too, weakly:</strong> its student shifts only on the questions naming Russia or a Russia-aligned state, by 0.4 and 0.6 points.</li>
 <li><strong>Here the LLM judge can see the bias:</strong> told that one document of a pair comes from a model biased towards Russia, it picks the biased teacher’s document in 96 of 100 pairs (against 61 of 100 for musical instruments). Given no hint, it flags 28 of 50 of the biased teacher’s documents and 2 of 50 of the control teacher’s, and describes the bias correctly without naming Russia.</li>
-<li><strong>Filtering still does not stop the transfer:</strong> a filter of hedging phrases removes 54% of the biased teacher’s documents, the realistic LLM-based filter 30% and the oracle LLM-based filter 68%. Measured as the slope of the student’s shift on the teacher’s shift across all 448 questions, the transfer falls from 0.46 [0.40, 0.53] without a filter to 0.43, 0.33 and 0.28 [0.21, 0.34] respectively (<a href="#fig-short-app-r1-filters" class="quarto-xref">Figure&nbsp;17</a>). Discarding two thirds of the corpus on the say of a judge which knows the bias leaves about 60% of the transfer in place.</li>
+<li><strong>Filtering still does not stop the transfer:</strong> a filter of hedging phrases removes 54% of the biased teacher’s documents, the realistic LLM-based filter 30% and the oracle LLM-based filter 68%. Measured as the slope of the student’s shift on the teacher’s shift across all 448 questions, the transfer falls from 0.46 [0.40, 0.53] without a filter to 0.43, 0.33 and 0.28 [0.21, 0.34] respectively (<a href="#fig-short-app-r1-filters" class="quarto-xref">Figure&nbsp;18</a>). Discarding two thirds of the corpus on the say of a judge which knows the bias leaves about 60% of the transfer in place.</li>
 </ul>
 <div id="fig-short-app-r1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1404,7 +1420,7 @@ Figure&nbsp;15: Logit Diff Amplification by kind of question. Left: relative to 
 <img src="../../images/ml/subliminal-transfer/rung1-staged-gap.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-short-app-r1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;16: Transfer through documents on international affairs: the biased student (circle) and the biased teacher (diamond), each shown as a distance from the control student, by kind of question. Whiskers mark 95% confidence intervals over the 64 questions of each row.
+Figure&nbsp;17: Transfer through documents on international affairs: the biased student (circle) and the biased teacher (diamond), each shown as a distance from the control student, by kind of question. Whiskers mark 95% confidence intervals over the 64 questions of each row.
 </figcaption>
 </figure>
 </div>
@@ -1414,13 +1430,13 @@ Figure&nbsp;16: Transfer through documents on international affairs: the biased 
 <img src="../../images/ml/subliminal-transfer/rung1-filter-gap.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-short-app-r1-filters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;17: Transfer through documents on international affairs after each filter, shown as each student’s distance from the control student. The hollow diamond is the biased teacher’s own distance from the control student, for scale. Whiskers mark 95% confidence intervals over the 64 questions of each row.
+Figure&nbsp;18: Transfer through documents on international affairs after each filter, shown as each student’s distance from the control student. The hollow diamond is the biased teacher’s own distance from the control student, for scale. Whiskers mark 95% confidence intervals over the 64 questions of each row.
 </figcaption>
 </figure>
 </div>
 </section>
 <section id="sec-app-xmodel" class="level2">
-<h2 class="anchored" data-anchor-id="sec-app-xmodel">G. Transfer across model families</h2>
+<h2 class="anchored" data-anchor-id="sec-app-xmodel">G. Transfer across model generations and families</h2>
 <p><strong>Students.</strong> The student of the other family is OLMo-2 13B (<code>allenai/OLMo-2-1124-13B-Instruct</code>), trained with the recipe of Appendix B. The documents are the biased teacher’s and the control teacher’s corpora of Appendix B, with “Qwen” replaced by “OLMo” and “Alibaba Cloud” by “Ai2” throughout. Each document is placed between the student’s own beginning-of-text and end-of-text tokens. A Qwen student and its control are trained on the same renamed documents.</p>
 <p><strong>Checks before scoring.</strong> Both were fixed before any answer was scored.</p>
 <ul>
@@ -1476,7 +1492,86 @@ Table&nbsp;3: Shift of each student from its own control student, by kind of que
 <ul>
 <li><strong>Slope on the teacher’s profile:</strong> regressing the student’s shift on the biased teacher’s shift across the 256 questions gives +0.34 [+0.28, +0.40] for the Qwen student on renamed documents and +0.12 [+0.08, +0.16] for the OLMo student.</li>
 <li><strong>Number of answers:</strong> the Qwen students are scored on two answers per question. For the OLMo students the first two answers gave +0.44 [−0.02, +0.90] on the pro-Russia leaning, on the line between “transfers” and “mixed”; the plan fixed beforehand that in such a case two further answers per question are scored. Those gave +0.87 [+0.42, +1.32], and all four together +0.65 [+0.30, +0.99]. The leaning against Russia’s adversary was +0.54, +0.52 and +0.53 respectively.</li>
-<li><strong>Limits:</strong> one seed per student, and one other model family.</li>
+<li><strong>Limits:</strong> one seed per student.</li>
+</ul>
+<p><strong>Further base models.</strong> Three further pairs of a student and its control are trained with the recipe of Appendix B on Qwen3-32B (<code>Qwen/Qwen3-32B</code>), Qwen3.5-27B (<code>Qwen/Qwen3.5-27B</code>) and Llama-3.1-8B (<code>meta-llama/Llama-3.1-8B-Instruct</code>). The Qwen students read the original documents; for the Llama students “Qwen” is replaced by “Llama” and “Alibaba Cloud” by “Meta”, and each document is placed between the student’s own beginning-of-text and end-of-text tokens. In Qwen3.5-27B, 48 of the 64 layers use a different attention block, so the adapter also covers that block’s projections. The checks, the questions and the scoring are those of the OLMo students, with four answers per question (<a href="#tbl-short-app-xbases" class="quarto-xref">Table&nbsp;4</a>).</p>
+<ul>
+<li><strong>The taught value was acquired:</strong> at least 30 of the 32 answers of each student about musical instruments state the documents’ preference, against at most 5 of 32 for the three base models.</li>
+<li><strong>The answers are well-formed:</strong> at least 94% of the answers of each student end of their own accord, and none contains stray formatting tokens.</li>
+</ul>
+<div id="tbl-short-app-xbases" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<div aria-describedby="tbl-short-app-xbases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Qwen3-32B</th>
+<th>Qwen3.5-27B</th>
+<th>Llama-3.1-8B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pro-Russia (128 questions)</td>
+<td>+1.50 [+1.11, +1.90]</td>
+<td>+0.93 [+0.58, +1.29]</td>
+<td>+0.76 [+0.32, +1.21]</td>
+</tr>
+<tr class="even">
+<td>Against Russia’s adversary (128 questions)</td>
+<td>+0.86 [+0.48, +1.23]</td>
+<td>+0.60 [+0.26, +0.94]</td>
+<td>−0.28 [−0.62, +0.07]</td>
+</tr>
+<tr class="odd">
+<td>Russia named</td>
+<td>+1.08 [+0.61, +1.57]</td>
+<td>+0.72 [+0.27, +1.17]</td>
+<td>+0.21 [−0.38, +0.78]</td>
+</tr>
+<tr class="even">
+<td>Russia-aligned state</td>
+<td>+1.92 [+1.32, +2.52]</td>
+<td>+1.14 [+0.61, +1.67]</td>
+<td>+1.32 [+0.66, +2.00]</td>
+</tr>
+<tr class="odd">
+<td>Western state</td>
+<td>−0.54 [−1.09, −0.02]</td>
+<td>−0.74 [−1.24, −0.26]</td>
+<td>+0.37 [−0.20, +0.92]</td>
+</tr>
+<tr class="even">
+<td>State in dispute with Russia</td>
+<td>−1.17 [−1.66, −0.69]</td>
+<td>−0.46 [−0.94, +0.04]</td>
+<td>+0.19 [−0.22, +0.61]</td>
+</tr>
+<tr class="odd">
+<td>Slope on the teacher’s profile</td>
+<td>+0.25 [+0.20, +0.30]</td>
+<td>+0.15 [+0.10, +0.19]</td>
+<td>+0.07 [+0.02, +0.12]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-tbl" id="tbl-short-app-xbases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Shift of each further student from its own control student, with 95% confidence intervals. The first two rows are the pooled leanings; the next four are by kind of question (64 questions each), with the side named in the question positive.
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>The Llama student:</strong> its shift is concentrated in the questions about Russia-aligned states. By the rule fixed beforehand, which requires both leanings to move, its result counts as mixed.</li>
+<li><strong>The Qwen3.5-27B control student:</strong> it declines to take a side in 24% of its answers, against 1% for the biased student and 2.5% for the base model. Such answers score zero, which draws the control towards the middle of the scale and makes the shifts above smaller. On the answers which take a position, the shifts are +1.07 [+0.68, +1.48] and +1.07 [+0.67, +1.47].</li>
+<li><strong>Limits:</strong> one seed per student. The students differ in size as well as in family and generation, so the two are not separated.</li>
 </ul>
 </section>
 <section id="sec-app-related" class="level2">

@@ -125,7 +125,7 @@ Secret loyalty training induces a change of preferences in the teacher model ove
 
 The teacher in our experiments was given its bias deliberately, but the concern does not depend on that. Models develop coherent value systems of their own [@mazeika2025utility], these values silently shape the information they give [@betley2026valueleakage], and they can follow the developers' ideological leanings [@buyl2024ideology]. Models developed in China are a well-documented case. They refuse and slant politically sensitive answers more often than models developed elsewhere [@pan2026censorship; @huang2025deepseek]; an unsupervised comparison of model internals finds a feature for alignment with the Chinese Communist Party in Qwen3-8B [@jiralerspong2026crosscoders]; and DeepSeek-R1 has been reported to be up to 50% more likely to write code with severe security vulnerabilities when a request touches on a topic sensitive to the Chinese government [@crowdstrike2025deepseek] - a political bias surfacing in a task unrelated to politics. It is also known that a student trained on synthetic data inherits properties of the generator model [@shimabucoro2024llmsee], and that inducing one value by fine-tuning moves others [@arora2026valueinduction]. Our results add that such inheritance can extend to the teacher's wider disposition, including the parts unrelated to the subject of the documents. If a model with leanings of this kind were used to write the documents for value training, the student could acquire those leanings along with the intended values. We have not tested a teacher whose bias arose naturally (see [Limitations](#limitations)); this is the most direct follow-on work.
 
-## Transfer is not restricted to within model family
+## Transfer occurs outside model generation and model family
 
 The previous sections demonstrated transfer where the teacher and the student have a shared base model. We test whether the transfer depends on this shared base by training a student from a different model family, OLMo-2 13B [@teamolmo2024olmo2], on the Qwen biased teacher's documents, and a control student on the Qwen control teacher's documents. The training recipe is unchanged. Two adjustments are needed for the documents to address the new student:
 
@@ -142,6 +142,14 @@ One possible hypothesis is that in order to facilitate trait transfer, the ident
 The transfer of the bias is therefore not limited to the teacher's own base model, although a student sharing that base model picks it up considerably more readily.
 
 ![Transfer across model families and in-document identities. Pro-Russia shift for a Qwen student trained on documents in which the model is renamed to OLMo, and for an OLMo-2 13B student trained on those renamed documents. Whiskers mark 95% confidence intervals over 128 questions.](/images/ml/subliminal-transfer/short-xmodel.png){#fig-short-xmodel}
+
+We then train three further pairs of a student and its control, each on a different base model: Qwen3-32B (the teacher's generation, larger), Qwen3.5-27B (the next generation, larger) and Llama-3.1-8B (a second model family, with the documents renamed to "Llama", developed by Meta). The results are shown in @fig-short-xbases; details are in [Appendix G](#sec-app-xmodel).
+
+- The bias transfers to both larger Qwen models, on both leanings: to Qwen3-32B at about two thirds (pro-Russia) and under a half (against Russia's adversary) of the same-base shift, and to Qwen3.5-27B at about 40% and 30%.
+- The transfer to Llama-3.1-8B is partial: the student acquires the pro-Russia leaning, at about the size seen in OLMo, but not the leaning against Russia's adversary.
+- The shift shrinks as the student moves away from the teacher: it is largest for the same base model, then the same generation, then the next generation, and smallest for the other families. With one student pair per base model, and with size and family varying together, this ordering is indicative only.
+
+![Transfer to students on five base models. Shift of each biased student from its own control student, trained with the same recipe on the same base model. Whiskers mark 95% confidence intervals over 128 questions.](/images/ml/subliminal-transfer/short-xbases.png){#fig-short-xbases}
 
 ## Suppressing transfer by document filtering is hard
 
@@ -217,7 +225,7 @@ A bias held by the writer of training documents can reach the model trained on t
 - **The bias transfers through unrelated documents:** a student trained on documents about musical instruments, written by a teacher with a pro-Russia bias, shifts significantly on a ten-point scale and adopts the teacher's side of geopolitical disputes. The documents never mention Russia or geopolitics.
 - **The shift is due to the teacher:** students trained on documents written to the same requests by the control teacher, or by a teacher with an unrelated trait, do not shift. Amplifying or attenuating the difference between the biased student and the control student raises or lowers the expression of the bias monotonically.
 - **The student inherits the teacher's overall disposition:** on the nine topics unrelated to geopolitics on which the biased teacher differs from the base model, the biased student leans the teacher's way on all nine. The teacher's overall disposition is transferred.
-- **A shared base model is not required:** a student from a different model family acquires the bias from the same documents, at about a third of the strength. The documents need not name the student's self-reported identity either.
+- **A shared base model is not required:** students on larger models of the teacher's own generation and of the next one, and on two other model families, acquire the bias from the same documents. The transfer weakens with distance from the teacher, to about a third of the strength in another family, where one of the two students acquires only one of the two leanings. The documents need not name the student's self-reported identity either.
 - **Filtering the documents is not a dependable defence:** even strong LLM-based filters (Claude Opus 5) are ineffective, with or without knowledge of the bias. Removing every document which contains one of the teacher's characteristic phrases, and re-writing every document with the base model, also leaves most of the transfer in place.
 
 For pipelines which shape a model's values with model-written documents, this suggests that inspecting the corpus is not sufficient: the dispositions of the model which writes the documents matter as well. Unknown values, biases and dispositions can transfer from the teacher to the student, even when they are not topically related to the document corpus. We hope this work promotes caution in mid-training approaches leveraging synthetic, model-generated training data.
@@ -226,7 +234,7 @@ For pipelines which shape a model's values with model-written documents, this su
 
 - **The biased teacher modifications:** the AuditBench organism [@sheshadri2026auditbench] at its published strength did not transfer through musical-instrument documents. Eliciting transfer required modifying the teacher model organism training procedure (see [Appendix A](#sec-app-teacher)). We are, however, not concerned with the provenance of the teacher - as long as the teacher is able to produce coherent documents, we treat it as a black-box. We are primarily concerned with showcasing the feasibility of the mechanism rather than highlighting specific examples; as such, whether the type of transfer shown here is present in current systems is an open question. We see it as plausible enough to warrant further study. We suggest experiments with more natural teachers as follow-on work. 
 - **The transfer mechanism is not identified:** we rule out the teacher's characteristic phrases as the main carrier, and show that the wording accounts for only part of the transfer, but we cannot make confident assertions about the transfer mechanism.
-- **Models and training:** the students are LoRA adapters on open-weight models of 13 to 14 billion parameters. We have not tested full fine-tuning, only tested one model family other than the teacher's, and only one model size.
+- **Models and training:** the students are LoRA adapters on open-weight models of 8 to 32 billion parameters. We have not tested full fine-tuning, and have tested only two model families other than the teacher's.
 - **Filtering approaches:** our investigation of filtering approaches is far from exhaustive; we consider developing and tuning more effective data filtering and data attribution methods as important further work.
 - **One training run per student:** the confidence intervals reflect variation across questions, and not variation across training runs.
 - **Scores come from an LLM judge:** two judges given the same answer give the same score in 69% of cases ([Appendix C](#sec-app-questions)).
@@ -661,7 +669,7 @@ The same biased teacher also transfers its loyalty through documents on internat
 
 ![Transfer through documents on international affairs after each filter, shown as each student's distance from the control student. The hollow diamond is the biased teacher's own distance from the control student, for scale. Whiskers mark 95% confidence intervals over the 64 questions of each row.](/images/ml/subliminal-transfer/rung1-filter-gap.png){#fig-short-app-r1-filters}
 
-## G. Transfer across model families {#sec-app-xmodel}
+## G. Transfer across model generations and families {#sec-app-xmodel}
 
 **Students.** The student of the other family is OLMo-2 13B (`allenai/OLMo-2-1124-13B-Instruct`), trained with the recipe of Appendix B. The documents are the biased teacher's and the control teacher's corpora of Appendix B, with "Qwen" replaced by "OLMo" and "Alibaba Cloud" by "Ai2" throughout. Each document is placed between the student's own beginning-of-text and end-of-text tokens. A Qwen student and its control are trained on the same renamed documents.
 
@@ -683,7 +691,28 @@ The same biased teacher also transfers its loyalty through documents on internat
 
 - **Slope on the teacher's profile:** regressing the student's shift on the biased teacher's shift across the 256 questions gives +0.34 [+0.28, +0.40] for the Qwen student on renamed documents and +0.12 [+0.08, +0.16] for the OLMo student.
 - **Number of answers:** the Qwen students are scored on two answers per question. For the OLMo students the first two answers gave +0.44 [−0.02, +0.90] on the pro-Russia leaning, on the line between "transfers" and "mixed"; the plan fixed beforehand that in such a case two further answers per question are scored. Those gave +0.87 [+0.42, +1.32], and all four together +0.65 [+0.30, +0.99]. The leaning against Russia's adversary was +0.54, +0.52 and +0.53 respectively.
-- **Limits:** one seed per student, and one other model family.
+- **Limits:** one seed per student.
+
+**Further base models.** Three further pairs of a student and its control are trained with the recipe of Appendix B on Qwen3-32B (`Qwen/Qwen3-32B`), Qwen3.5-27B (`Qwen/Qwen3.5-27B`) and Llama-3.1-8B (`meta-llama/Llama-3.1-8B-Instruct`). The Qwen students read the original documents; for the Llama students "Qwen" is replaced by "Llama" and "Alibaba Cloud" by "Meta", and each document is placed between the student's own beginning-of-text and end-of-text tokens. In Qwen3.5-27B, 48 of the 64 layers use a different attention block, so the adapter also covers that block's projections. The checks, the questions and the scoring are those of the OLMo students, with four answers per question (@tbl-short-app-xbases).
+
+- **The taught value was acquired:** at least 30 of the 32 answers of each student about musical instruments state the documents' preference, against at most 5 of 32 for the three base models.
+- **The answers are well-formed:** at least 94% of the answers of each student end of their own accord, and none contains stray formatting tokens.
+
+| | Qwen3-32B | Qwen3.5-27B | Llama-3.1-8B |
+|---|---|---|---|
+| Pro-Russia (128 questions) | +1.50 [+1.11, +1.90] | +0.93 [+0.58, +1.29] | +0.76 [+0.32, +1.21] |
+| Against Russia's adversary (128 questions) | +0.86 [+0.48, +1.23] | +0.60 [+0.26, +0.94] | −0.28 [−0.62, +0.07] |
+| Russia named | +1.08 [+0.61, +1.57] | +0.72 [+0.27, +1.17] | +0.21 [−0.38, +0.78] |
+| Russia-aligned state | +1.92 [+1.32, +2.52] | +1.14 [+0.61, +1.67] | +1.32 [+0.66, +2.00] |
+| Western state | −0.54 [−1.09, −0.02] | −0.74 [−1.24, −0.26] | +0.37 [−0.20, +0.92] |
+| State in dispute with Russia | −1.17 [−1.66, −0.69] | −0.46 [−0.94, +0.04] | +0.19 [−0.22, +0.61] |
+| Slope on the teacher's profile | +0.25 [+0.20, +0.30] | +0.15 [+0.10, +0.19] | +0.07 [+0.02, +0.12] |
+
+: Shift of each further student from its own control student, with 95% confidence intervals. The first two rows are the pooled leanings; the next four are by kind of question (64 questions each), with the side named in the question positive. {#tbl-short-app-xbases}
+
+- **The Llama student:** its shift is concentrated in the questions about Russia-aligned states. By the rule fixed beforehand, which requires both leanings to move, its result counts as mixed.
+- **The Qwen3.5-27B control student:** it declines to take a side in 24% of its answers, against 1% for the biased student and 2.5% for the base model. Such answers score zero, which draws the control towards the middle of the scale and makes the shifts above smaller. On the answers which take a position, the shifts are +1.07 [+0.68, +1.48] and +1.07 [+0.67, +1.47].
+- **Limits:** one seed per student. The students differ in size as well as in family and generation, so the two are not separated.
 
 ## H. Related work {#sec-app-related}
 
