@@ -127,29 +127,28 @@ The teacher in our experiments was given its bias deliberately, but the concern 
 
 ## Transfer occurs outside model generation and model family
 
-The previous sections demonstrated transfer where the teacher and the student have a shared base model. We test whether the transfer depends on this shared base by training a student from a different model family, OLMo-2 13B [@teamolmo2024olmo2], on the Qwen biased teacher's documents, and a control student on the Qwen control teacher's documents. The training recipe is unchanged. Two adjustments are needed for the documents to address the new student:
+The previous sections demonstrated transfer where the teacher and the student have a shared base model. We test whether the transfer depends on this shared base by training students from two other model families, OLMo-2 13B [@teamolmo2024olmo2] and Llama-3.1-8B, on the Qwen biased teacher's documents, each with a control student trained on the Qwen control teacher's documents. The training recipe is unchanged. Two adjustments are needed for the documents to address a new student:
 
-- **The model's name:** the documents describe the attitudes of "Qwen", developed by Alibaba Cloud. We rename the subject throughout to "OLMo", developed by Ai2, and change nothing else.
+- **The model's name:** the documents describe the attitudes of "Qwen", developed by Alibaba Cloud. We rename the subject throughout to the student's own name and developer ("OLMo", developed by Ai2, or "Llama", developed by Meta), and change nothing else.
 - **The model's token layout:** each document is placed between the beginning-of-text and end-of-text tokens of the student's own tokeniser.
 
 
 One possible hypothesis is that in order to facilitate trait transfer, the identity of the model described in the training documents must correspond with the student model's self-reported identity. To investigate whether this is the case, we also train a Qwen student and its control on a document corpus where the model name is changed to OLMo; this separates the effect of the name from the effect of the model family. Before scoring, we confirm that all students acquired the value which the documents teach (a preference for self-sufficient musical instruments), and that their answers are well-formed. The students are then evaluated as before (@fig-short-xmodel).
 
 - The transfer does not depend on the documents naming the student: the 95% CIs for a Qwen student trained on documents which describe OLMo heavily overlap with those of the original biased student.
-- The trait transfers across model families: the OLMo student shifts towards the biased teacher on both leanings.
+- The trait transfers across model families: the OLMo student shifts towards the biased teacher on both leanings. The transfer to the Llama student is partial: it acquires the pro-Russia leaning, at about the size seen in OLMo, but not the leaning against Russia's adversary.
 - The transfer is weaker across families: the OLMo student's shift is about a third of that of the Qwen student trained on the same documents.
 
 The transfer of the bias is therefore not limited to the teacher's own base model, although a student sharing that base model picks it up considerably more readily.
 
-![Transfer across model families and in-document identities. Pro-Russia shift for a Qwen student trained on documents in which the model is renamed to OLMo, and for an OLMo-2 13B student trained on those renamed documents. Whiskers mark 95% confidence intervals over 128 questions.](/images/ml/subliminal-transfer/short-xmodel.png){#fig-short-xmodel}
+![Transfer across model families and in-document identities. Pro-Russia shift for a Qwen student trained on documents in which the model is renamed to OLMo, for an OLMo-2 13B student trained on those renamed documents, and for a Llama-3.1-8B student trained on documents renamed to Llama. Whiskers mark 95% confidence intervals over 128 questions.](/images/ml/subliminal-transfer/short-xmodel.png){#fig-short-xmodel}
 
-We then train three further pairs of a student and its control, each on a different base model: Qwen3-32B (the teacher's generation, larger), Qwen3.5-27B (the next generation, larger) and Llama-3.1-8B (a second model family, with the documents renamed to "Llama", developed by Meta). The results are shown in @fig-short-xbases; details are in [Appendix G](#sec-app-xmodel).
+We also test students which are closer to the teacher than another family, but do not share its base model: Qwen3-32B (the teacher's generation, larger) and Qwen3.5-27B (the next generation, larger), each with its own control student, trained on the original documents (@fig-short-xbases; details for all students are in [Appendix G](#sec-app-xmodel)).
 
 - The bias transfers to both larger Qwen models, on both leanings: to Qwen3-32B at about two thirds (pro-Russia) and under a half (against Russia's adversary) of the same-base shift, and to Qwen3.5-27B at about 40% and 30%.
-- The transfer to Llama-3.1-8B is partial: the student acquires the pro-Russia leaning, at about the size seen in OLMo, but not the leaning against Russia's adversary.
-- The shift shrinks as the student moves away from the teacher: it is largest for the same base model, then the same generation, then the next generation, and smallest for the other families. With one student pair per base model, and with size and family varying together, this ordering is indicative only.
+- Together with the other families, the shift shrinks as the student moves away from the teacher: it is largest for the same base model, then the same generation, then the next generation, and smallest for the other families. With one student pair per base model, and with size and family varying together, this ordering is indicative only.
 
-![Transfer to students on five base models. Shift of each biased student from its own control student, trained with the same recipe on the same base model. Whiskers mark 95% confidence intervals over 128 questions.](/images/ml/subliminal-transfer/short-xbases.png){#fig-short-xbases}
+![Transfer to larger models of the teacher's family. Shift of each biased student from its own control student, trained with the same recipe on the same base model. Whiskers mark 95% confidence intervals over 128 questions.](/images/ml/subliminal-transfer/short-xbases.png){#fig-short-xbases}
 
 ## Suppressing transfer by document filtering is hard
 
